@@ -1,6 +1,6 @@
 /********************************************************/
-// CPU��Ҫ��STM32F103--RAM�ڴ治С��48K	Flash�ڴ治С��256K
-// ����������STM32F103RDT6��VET6����ͨ��
+// CPU需要：STM32F103--RAM内存不小于48K	Flash内存不小于256K
+// 本代码已在STM32F103RDT6、VET6测试通过
 
 /********************************************************/
 
@@ -40,12 +40,12 @@
 #define M8237 (plc_16BitBuf[0XEE]&0x2000)
 #define M8238 (plc_16BitBuf[0XEE]&0x4000)
 #define M8239 (plc_16BitBuf[0XEE]&0x8000)
-#define M8240 (plc_16BitBuf[0XEF]&0x01)
-#define M8241 (plc_16BitBuf[0XEF]&0x02)
-#define M8242 (plc_16BitBuf[0XEF]&0x04)
-#define M8243 (plc_16BitBuf[0XEF]&0x08)
-#define M8244 (plc_16BitBuf[0XEF]&0x10)
-#define M8245 (plc_16BitBuf[0XEF]&0x20)
+#define M8240 (plc_16BitBuf[0XEF]&0x01)     //1 M8240	C240高速计数器计
+#define M8241 (plc_16BitBuf[0XEF]&0x02)     //2 M8241	C241高速计数器计
+#define M8242 (plc_16BitBuf[0XEF]&0x04)     //4 M8242	C242高速计数器计
+#define M8243 (plc_16BitBuf[0XEF]&0x08)     //8 M8243	C243高速计数器计
+#define M8244 (plc_16BitBuf[0XEF]&0x10)     //16 M8244	C244高速计数器计
+#define M8245 (plc_16BitBuf[0XEF]&0x20)     //32 M8245	C245高速计数器计
 
 
 
