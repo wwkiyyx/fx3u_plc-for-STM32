@@ -1,73 +1,73 @@
  /********************************************************/
-// CPUĞèÒª£ºSTM32F103--RAMÄÚ´æ²»Ğ¡ÓÚ64K	FlashÄÚ´æ²»Ğ¡ÓÚ128K
-// ±¾´úÂëÒÑÔÚSTM32F103RDT6¡¢VET6²âÊÔÍ¨¹ı
+// CPUéœ€è¦ï¼šSTM32F103--RAMå†…å­˜ä¸å°äº64K	Flashå†…å­˜ä¸å°äº128K
+// æœ¬ä»£ç å·²åœ¨STM32F103RDT6ã€VET6æµ‹è¯•é€šè¿‡
 
 /********************************************************
-PLCÏà¹ØµÄÌØÊâ¼Ä´æÆ÷
-×¨ÓÃ¸¨Öú¼ÌµçÆ÷           ÃèÊö
-M8126                   È«¾Ö±êÖ¾
-M8127                   Í¨Ñ¶ÇëÇóÎÕÊÖĞÅºÅ
-M8128                   ³ö´í±êÖ¾ 
-M8129                   Í¨Ñ¶ÇëÇóÇĞ»»        
+PLCç›¸å…³çš„ç‰¹æ®Šå¯„å­˜å™¨
+ä¸“ç”¨è¾…åŠ©ç»§ç”µå™¨           æè¿°
+M8126                   å…¨å±€æ ‡å¿—
+M8127                   é€šè®¯è¯·æ±‚æ¡æ‰‹ä¿¡å·
+M8128                   å‡ºé”™æ ‡å¿— 
+M8129                   é€šè®¯è¯·æ±‚åˆ‡æ¢        
    
-×¨ÓÃÊı¾İ¼Ä´æÆ÷           ÃèÊö
-D8000 = 200;		   		  É¨ÃèÊ±¼ä
-D8001 = 0X5EF6;	        ĞÍºÅ°æ±¾ FX2N(C)
-D8101 = 0X5EF6;	        ĞÍºÅ°æ±¾ FX2N(C)
-D8002 = 8;			   		  ÄÚ´æÈİÁ¿
-D8102 = 8;			   		  ÄÚ´æÈİÁ¿
-D8003 = 0x0010; 	   	  ´æ´¢ÀàĞÍ: PLCÄÚÖÃ´æ´¢
-D8006                   CPUµç³ØµçÑ¹
-D8010 = 10;			   	    É¨Ãèµ±Ç°Öµ
-D8011 = 20;			   	    É¨Ãè×îĞ¡Ê±¼ä(0.1MS)
-D8012 = 140;			   	  É¨Ãè×î³¤Ê±¼ä(0.1MS) 
-D6030 D6031 D6032 D6033       ÊÇÄ£ÄâÁ¿ÊäÈë
-D8080 D8081                   ÊÇÄ£ÄâÊä³ö
+ä¸“ç”¨æ•°æ®å¯„å­˜å™¨           æè¿°
+D8000 = 200;		   		  æ‰«ææ—¶é—´
+D8001 = 0X5EF6;	        å‹å·ç‰ˆæœ¬ FX2N(C)
+D8101 = 0X5EF6;	        å‹å·ç‰ˆæœ¬ FX2N(C)
+D8002 = 8;			   		  å†…å­˜å®¹é‡
+D8102 = 8;			   		  å†…å­˜å®¹é‡
+D8003 = 0x0010; 	   	  å­˜å‚¨ç±»å‹: PLCå†…ç½®å­˜å‚¨
+D8006                   CPUç”µæ± ç”µå‹
+D8010 = 10;			   	    æ‰«æå½“å‰å€¼
+D8011 = 20;			   	    æ‰«ææœ€å°æ—¶é—´(0.1MS)
+D8012 = 140;			   	  æ‰«ææœ€é•¿æ—¶é—´(0.1MS) 
+D6030 D6031 D6032 D6033       æ˜¯æ¨¡æ‹Ÿé‡è¾“å…¥
+D8080 D8081                   æ˜¯æ¨¡æ‹Ÿè¾“å‡º
 
 
 
-D8120 = 0X4096                Í¨Ñ¶¸ñÊ½
-D8121                         ´ÓÕ¾ºÅ£¨×î¶à16¸ö£©
-D8127                         ½»»»Êı¾İµÄÊ×µØÖ·
-D8128                         ½»»»Êı¾İÁ¿
-D8129                         ÍøÂçÍ¨Ñ¶³¬Ê±Ê±¼äÈ·ÈÏÖµ
-D8000                         ¿´ÃÅ¹·         
-D8019                         ¶ÔÓ¦ĞÇÆÚ
-D8018                         ¶ÔÓ¦Äê·İ
-D8017                         ¶ÔÓ¦ÔÂ·İ
-D8016                         ¶ÔÓ¦ÈÕÆÚ
-D8015                         ¶ÔÓ¦Ğ¡Ê±
-D8014                         ¶ÔÓ¦·ÖÖÓ
-D8013                         ¶ÔÓ¦Ãë
-Í¨Ñ¶¸ñÊ½Ïê½â£¨D8120£©
+D8120 = 0X4096                é€šè®¯æ ¼å¼
+D8121                         ä»ç«™å·ï¼ˆæœ€å¤š16ä¸ªï¼‰
+D8127                         äº¤æ¢æ•°æ®çš„é¦–åœ°å€
+D8128                         äº¤æ¢æ•°æ®é‡
+D8129                         ç½‘ç»œé€šè®¯è¶…æ—¶æ—¶é—´ç¡®è®¤å€¼
+D8000                         çœ‹é—¨ç‹—         
+D8019                         å¯¹åº”æ˜ŸæœŸ
+D8018                         å¯¹åº”å¹´ä»½
+D8017                         å¯¹åº”æœˆä»½
+D8016                         å¯¹åº”æ—¥æœŸ
+D8015                         å¯¹åº”å°æ—¶
+D8014                         å¯¹åº”åˆ†é’Ÿ
+D8013                         å¯¹åº”ç§’
+é€šè®¯æ ¼å¼è¯¦è§£ï¼ˆD8120ï¼‰
 ----------------------------------------------------------------------
-Î»ºÅ	   |   º¬ Òå	 |          ÃèÊö      
+ä½å·	   |   å« ä¹‰	 |          æè¿°      
 -----------+-------------+--------------------------------------------
-b0	       |  Êı¾İ³¤¶È	 |   0£º 7Î»   1£º 8Î»
+b0	       |  æ•°æ®é•¿åº¦	 |   0ï¼š 7ä½   1ï¼š 8ä½
 -----------+-------------+--------------------------------------------
-b2b1	   |  Ğ£Ñé·½Ê½   |   00£º²»ÓÃ  01£ºÆæĞ£Ñé  11£ºÅ¼Ğ£Ñé
+b2b1	   |  æ ¡éªŒæ–¹å¼   |   00ï¼šä¸ç”¨  01ï¼šå¥‡æ ¡éªŒ  11ï¼šå¶æ ¡éªŒ
 -----------+-------------+--------------------------------------------
-b3	       |   Í£Ö¹Î»	 |   0£º 1Î»   1£º 2Î»
+b3	       |   åœæ­¢ä½	 |   0ï¼š 1ä½   1ï¼š 2ä½
 -----------+-------------+--------------------------------------------
-           |             |   0001£º300      0111£º4800
-b7b6b5b4   |   ²¨ÌØÂÊ	 |   0100£º600      1000£º9600
-           |             |   0101£º1200     1001£º19200
-           |             |   0110£º2400
+           |             |   0001ï¼š300      0111ï¼š4800
+b7b6b5b4   |   æ³¢ç‰¹ç‡	 |   0100ï¼š600      1000ï¼š9600
+           |             |   0101ï¼š1200     1001ï¼š19200
+           |             |   0110ï¼š2400
 -----------+-------------+--------------------------------------------
-b8		   |             |   0£º²»ÓÃ   ×¢£ºÎŞĞ­ÒéÍ¨Ñ¶×¨ÓÃ
+b8		   |             |   0ï¼šä¸ç”¨   æ³¨ï¼šæ— åè®®é€šè®¯ä¸“ç”¨
 -----------+-------------+--------------------------------------------
-b9		   |             |   0£º²»ÓÃ   Í¬ÉÏ
+b9		   |             |   0ï¼šä¸ç”¨   åŒä¸Š
 -----------+-------------+--------------------------------------------
-b12b11b10  |  Í¨Ñ¶½Ó¿Ú	 |   000£ºRS485£¨RS422£©½Ó¿Ú
-           |             |   010£º     £¨RS232£©½Ó¿Ú
+b12b11b10  |  é€šè®¯æ¥å£	 |   000ï¼šRS485ï¼ˆRS422ï¼‰æ¥å£
+           |             |   010ï¼š     ï¼ˆRS232ï¼‰æ¥å£
 -----------+-------------+--------------------------------------------
-b13	       |  ÇóºÍ¼ì²é	 |   0£º²»¼ÓÇóºÍÂë  1£º×Ô¶¯¼ÓÉÏÇóºÍÂë
+b13	       |  æ±‚å’Œæ£€æŸ¥	 |   0ï¼šä¸åŠ æ±‚å’Œç   1ï¼šè‡ªåŠ¨åŠ ä¸Šæ±‚å’Œç 
 -----------+-------------+-------------------------------------------
-b14	       |   Ğ­Òé	     |   0£ºÎŞĞ­ÒéÍ¨Ñ¶  1£º×¨ÓÃÍ¨Ñ¶Ğ­Òé
+b14	       |   åè®®	     |   0ï¼šæ— åè®®é€šè®¯  1ï¼šä¸“ç”¨é€šè®¯åè®®
 -----------+-------------+--------------------------------------------
-b15	       | Ğ­Òé¸ñÊ½	 |   0£º¸ñÊ½1  1£º¸ñÊ½4				 
+b15	       | åè®®æ ¼å¼	 |   0ï¼šæ ¼å¼1  1ï¼šæ ¼å¼4				 
 ----------------------------------------------------------------------
-¾ÙÀı£ºD8120 = 0X4096           Í¨Ñ¶²¨ÌØÂÊÊÇ19200
+ä¸¾ä¾‹ï¼šD8120 = 0X4096           é€šè®¯æ³¢ç‰¹ç‡æ˜¯19200
 *********************************************************************************/
 
 #include "stm32f10x.h"
@@ -79,25 +79,25 @@ b15	       | Ğ­Òé¸ñÊ½	 |   0£º¸ñÊ½1  1£º¸ñÊ½4
 #include "bsp_timer.h"
 
 const u8   plc_programCodeBuf[34000] __at (PLC_RAM_ADDR)={						
-//FLASHÆğÊ¼µØÖ·ÎªPLCĞÅÏ¢**************************×îÇ°µÄ0X02±íÊ¾PLCÎª16KµÄ³ÌĞò²½,ÃÜÂëÇøÓòºÍ²îÊıÇøÓò****************
+//FLASHèµ·å§‹åœ°å€ä¸ºPLCä¿¡æ¯**************************æœ€å‰çš„0X02è¡¨ç¤ºPLCä¸º16Kçš„ç¨‹åºæ­¥,å¯†ç åŒºåŸŸå’Œå·®æ•°åŒºåŸŸ****************
 0x10,0x00,0xD8,0xBA,0x00,0x00,0x00,0x00,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,
 0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,0x20,
 0x20,0x20,0xF4,0x09,0xFF,0x0B,0xF4,0x01,0xE7,0x03,0x64,0x0E,0xC7,0x0E,0xDC,0x0E,0xFF,0x0E,0x90,0x01,0xFE,0x03,0x00,
 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x83,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
-0X0F,0X00,//½áÊøÖ¸Áî
+0X0F,0X00,//ç»“æŸæŒ‡ä»¤
 0XFF,0XFF,0XFF,0XFF,0XFF,0XFF,0XFF,0XFF,0XFF,0XFF,0XFF,0XFF,0XFF,0XFF,0XFF,0XFF,0XFF,0XFF,0XFF,0XFF,0XFF,0XFF,0XFF,};
 	
 
-//D8000 = 200;		   		  É¨ÃèÊ±¼ä
-//D8001 = 0X5EF6;	        ĞÍºÅ°æ±¾ FX2N(C)
-//D8101 = 0X5EF6;	        ĞÍºÅ°æ±¾ FX2N(C)
-//D8002 = 8;			   		  ÄÚ´æÈİÁ¿ 8K
-//D8102 = 8;			   		  ÄÚ´æÈİÁ¿ 8000²½
-//D8003 = 0x0010; 	   	  ´æ´¢ÀàĞÍ: PLCÄÚÖÃ´æ´¢
-//D8006                   CPUµç³ØµçÑ¹
-//D8010 = 10;			   	    É¨Ãèµ±Ç°Öµ
-//D8011 = 20;			   	    É¨Ãè×îĞ¡Ê±¼ä(0.1MS)
-//D8012 = 140;			   	  É¨Ãè×î³¤Ê±¼ä(0.1MS) 
+//D8000 = 200;		   		  æ‰«ææ—¶é—´
+//D8001 = 0X5EF6;	        å‹å·ç‰ˆæœ¬ FX2N(C)
+//D8101 = 0X5EF6;	        å‹å·ç‰ˆæœ¬ FX2N(C)
+//D8002 = 8;			   		  å†…å­˜å®¹é‡ 8K
+//D8102 = 8;			   		  å†…å­˜å®¹é‡ 8000æ­¥
+//D8003 = 0x0010; 	   	  å­˜å‚¨ç±»å‹: PLCå†…ç½®å­˜å‚¨
+//D8006                   CPUç”µæ± ç”µå‹
+//D8010 = 10;			   	    æ‰«æå½“å‰å€¼
+//D8011 = 20;			   	    æ‰«ææœ€å°æ—¶é—´(0.1MS)
+//D8012 = 140;			   	  æ‰«ææœ€é•¿æ—¶é—´(0.1MS) 
 
 const u16 special_d[256]={
 0X00C8,0X5EA8,0X0008,0X0010,8066,32,27,0x0003,10,0,
@@ -125,23 +125,23 @@ const char hex[]={
 
 
 u16 prog_write_buffer[2050];
-static u8 Flag_Uart_Send=1;             //·¢ËÍ±êÖ¾Î»
-u16 rx_count,tx_count;                  //Êı¾İ¼ÆËã       
+static u8 Flag_Uart_Send=1;             //å‘é€æ ‡å¿—ä½
+u16 rx_count,tx_count;                  //æ•°æ®è®¡ç®—       
 
 
 
-char tx_data[PROGRAM_BUF_SIZE];         //·¢ËÍ»º´æ
-char rx_data[PROGRAM_BUF_SIZE];         //½ÓÊÕ»º´æ
+char tx_data[PROGRAM_BUF_SIZE];         //å‘é€ç¼“å­˜
+char rx_data[PROGRAM_BUF_SIZE];         //æ¥æ”¶ç¼“å­˜
 
-u16 prog_address,data_address;          //¼ÆËãÊı¾İ²Ù×÷ÆğÊ¼µØÖ·»º´æ
+u16 prog_address,data_address;          //è®¡ç®—æ•°æ®æ“ä½œèµ·å§‹åœ°å€ç¼“å­˜
 
 
-u16 plc_16BitBuf[PLC_16BIT_BUF_SIZE] __at (RAM_ADDR);   //PLC_RAMÔËĞĞÊı¾İ
+u16 plc_16BitBuf[PLC_16BIT_BUF_SIZE] __at (RAM_ADDR);   //PLC_RAMè¿è¡Œæ•°æ®
 
 // 0x200066B0~0x2000D200 // 26KB
-// 70424ĞŞ¸Ä
+// 70424ä¿®æ”¹
 u8  step_status[1000];  
-u8  step_address[2000]; //Ğ´²½×´Ì¬Îª0ÉÏÉıÑÓÓëÏÂ½µÑØÊ¹ÓÃ¹²2K×Ö½Ú1600bit
+u8  step_address[2000]; //å†™æ­¥çŠ¶æ€ä¸º0ä¸Šå‡å»¶ä¸ä¸‹é™æ²¿ä½¿ç”¨å…±2Kå­—èŠ‚1600bit
 
 u8  data_size,block_contol[2];													
 extern u8  edit_prog;
@@ -151,7 +151,7 @@ u8 Send_out;
 u8 Write_Pro_flag = 0;
 
 
-void data_init(void)//D8000~D8126³õÊ¼»¯
+void data_init(void)//D8000~D8126åˆå§‹åŒ–
 {                                                 
 	u16 temp;                                       
 	u16 temp_address;                                
@@ -160,19 +160,19 @@ void data_init(void)//D8000~D8126³õÊ¼»¯
   for(temp=0;temp<126;temp++)                      //
   {                                                //                   
        temp_address=0x0C00;                        
-	   plc_16BitBuf[temp_address+temp]=special_d[temp]; //´«ÈëÏµÍ³FLASH±¸·İµÄÓÃ»§Êı¾İ
+	   plc_16BitBuf[temp_address+temp]=special_d[temp]; //ä¼ å…¥ç³»ç»ŸFLASHå¤‡ä»½çš„ç”¨æˆ·æ•°æ®
   }                                                //
 	// D8000
-	plc_16BitBuf[0x2000] =plc_programCodeBuf[prog_address] *256; // È¡×Ö½Ú¸ßÎ»                      
-	plc_16BitBuf[0x2000] |=plc_programCodeBuf[prog_address+1]; // È¡×Ö½ÚµÍÎ»
+	plc_16BitBuf[0x2000] =plc_programCodeBuf[prog_address] *256; // å–å­—èŠ‚é«˜ä½                      
+	plc_16BitBuf[0x2000] |=plc_programCodeBuf[prog_address+1]; // å–å­—èŠ‚ä½ä½
 	
-	PLC_RW_RAM_8BIT(0x01E0) =0x09; // ÁîM8000 M8003ÖÃON
+	PLC_RW_RAM_8BIT(0x01E0) =0x09; // ä»¤M8000 M8003ç½®ON
 	
-	block_contol[0]=200; // ·ÀÖ¹Ğ´²ÎÊıÊ±³ÌĞò¶ªÊ§
+	block_contol[0]=200; // é˜²æ­¢å†™å‚æ•°æ—¶ç¨‹åºä¸¢å¤±
 	block_contol[1]=200;                            
 	
 #if DEBUG
-	  #warning "MCºÍMCRÖ¸Áî--data_init";
+	  #warning "MCå’ŒMCRæŒ‡ä»¤--data_init";
 //	  MC.MC_SFR = 0;
 //	  MC.MC_Flg = 0;
 //	  MC.PLC_MC_BIT = 0;
@@ -180,106 +180,106 @@ void data_init(void)//D8000~D8126³õÊ¼»¯
 	
 }                                                  
 
-void write_block(u16 number)                                                  // Ğ´ÈëFLASH
+void write_block(u16 number)                                                  // å†™å…¥FLASH
 { 
 	u16 temp,wait_write,appoint_address;
-	if(number<17)			                                                          // Ğ´Èë²ÎÊıµÄ¿é±ØĞè10¿é
+	if(number<17)			                                                          // å†™å…¥å‚æ•°çš„å—å¿…éœ€10å—
 	{
-		FLASH_Unlock();		                                                        // flash¹Ø±Õ±£»¤
-		FLASH_ErasePage(PLC_RAM_ADDR+number*0x800);                               // ²Á³ıÒ»¿éÊı¾İÕ¼ÓÃ2K
-		for(temp=0;temp<1024;temp++)	                                            // ²Ù×÷Îª16bit,Ö»ĞèÒª1024´Î³ÌĞò²Ù×÷Íê±Ï
+		FLASH_Unlock();		                                                        // flashå…³é—­ä¿æŠ¤
+		FLASH_ErasePage(PLC_RAM_ADDR+number*0x800);                               // æ“¦é™¤ä¸€å—æ•°æ®å ç”¨2K
+		for(temp=0;temp<1024;temp++)	                                            // æ“ä½œä¸º16bit,åªéœ€è¦1024æ¬¡ç¨‹åºæ“ä½œå®Œæ¯•
 		{
-			appoint_address =PLC_RAM_ADDR + number*0x800 + temp*2;                  // ÆğÊ¼µØÖ·¼ÓÉÏ¿éµØÖ·ÔÙ¼ÓÉÏ¿éµÄĞ¡µØÖ·,µÈÓÚÄ¿±êÎ»ÖÃ 
-			wait_write =prog_write_buffer[temp*2] + prog_write_buffer[temp*2+1]*0X100; // Ğ´Èë16bitÖÁflash
-			FLASH_ProgramHalfWord(appoint_address,wait_write);                      // µÈ´ı³ÌĞòĞ´Èë½áÊø
+			appoint_address =PLC_RAM_ADDR + number*0x800 + temp*2;                  // èµ·å§‹åœ°å€åŠ ä¸Šå—åœ°å€å†åŠ ä¸Šå—çš„å°åœ°å€,ç­‰äºç›®æ ‡ä½ç½® 
+			wait_write =prog_write_buffer[temp*2] + prog_write_buffer[temp*2+1]*0X100; // å†™å…¥16bitè‡³flash
+			FLASH_ProgramHalfWord(appoint_address,wait_write);                      // ç­‰å¾…ç¨‹åºå†™å…¥ç»“æŸ
 		}
-		FLASH_Lock();	                                                            // ½áÊø³ÌĞòĞ´Èë¿ªÆôflash±£»¤
+		FLASH_Lock();	                                                            // ç»“æŸç¨‹åºå†™å…¥å¼€å¯flashä¿æŠ¤
 	}
 }
 
-void backup_block(u16 number)		                                              // ³ÌĞò¿é±¸·İ,Ä¿µÄÔÚĞ´³ÌĞòÖ®Ç°½øÇ°Ãæ³ÌĞò±¸·İ
+void backup_block(u16 number)		                                              // ç¨‹åºå—å¤‡ä»½,ç›®çš„åœ¨å†™ç¨‹åºä¹‹å‰è¿›å‰é¢ç¨‹åºå¤‡ä»½
 {
 	u16 temp,appoint_address;
 	if(number<17)
 	{
 		for(temp=0;temp<2048;temp++)
 		{
-			appoint_address =number*0x800 + temp;                                    // ÆğÊ¼µØÖ·¼ÓÉÏ¿éµØÖ·ÔÙ¼ÓÉÏ¿éµÄĞ¡µØÖ· 
-			prog_write_buffer[temp] =plc_programCodeBuf[appoint_address];	           // ½«³ÌĞò±¸·İ³öÀ´
+			appoint_address =number*0x800 + temp;                                    // èµ·å§‹åœ°å€åŠ ä¸Šå—åœ°å€å†åŠ ä¸Šå—çš„å°åœ°å€ 
+			prog_write_buffer[temp] =plc_programCodeBuf[appoint_address];	           // å°†ç¨‹åºå¤‡ä»½å‡ºæ¥
 		}
 	}
 }
 
 //=======================================================================================================
-// º¯ÊıÃû³Æ: ErasurePLC
-// ¹¦ÄÜÃèÊö£ºPLC²Á³ıFLASH¿Õ¼ä
-// Êä¡¡Èë:  mode Ä£Ê½       
-// Êä¡¡³ö:  void     
-// È«¾Ö±äÁ¿:  
+// å‡½æ•°åç§°: ErasurePLC
+// åŠŸèƒ½æè¿°ï¼šPLCæ“¦é™¤FLASHç©ºé—´
+// è¾“ã€€å…¥:  mode æ¨¡å¼       
+// è¾“ã€€å‡º:  void     
+// å…¨å±€å˜é‡:  
 
 //-------------------------------------------------------------------------------------------------------
-// ĞŞ¸ÄÈË:
-// ÈÕ¡¡ÆÚ:
-// ±¸  ×¢: 
+// ä¿®æ”¹äºº:
+// æ—¥ã€€æœŸ:
+// å¤‡  æ³¨: 
 //-------------------------------------------------------------------------------------------------------
 //=======================================================================================================
 void ErasurePLC(u8 mode)
 {
 	u16 temp=0,Erasure_plc_16BitBuf;
-	/*******************************************PLC´æ´¢ÄÚ´æÇåÀí	************************************************/
+	/*******************************************PLCå­˜å‚¨å†…å­˜æ¸…ç†	************************************************/
 	if(mode==1)
 	{
 		backup_block(0);
-		prog_write_buffer[92]=0x0f;                                                         //¸³Öµ
-		prog_write_buffer[93]=0x00;                                                         //¸³Öµ
-		for(temp=94;temp<2048;temp++)                                                       //´Ó0x5E
+		prog_write_buffer[92]=0x0f;                                                         //èµ‹å€¼
+		prog_write_buffer[93]=0x00;                                                         //èµ‹å€¼
+		for(temp=94;temp<2048;temp++)                                                       //ä»0x5E
 		{ 
 			prog_write_buffer[temp]=0xffff;                                                    //
 		}
-		FLASH_Unlock();                                                                     //flash¹Ø±Õ±£»¤                     
+		FLASH_Unlock();                                                                     //flashå…³é—­ä¿æŠ¤                     
 		FLASH_ErasePage(PLC_RAM_ADDR+0x800);                                            
-		write_block(0);                                                                     //±¸·İµÚÒ»¿éflash
-		for(temp=1;temp<10;temp++)                                                          //²Á³ı10¿é
-		FLASH_ErasePage(PLC_RAM_ADDR+temp*0x800);                                           //²Á³ıflash
-		FLASH_Lock();                                                                       //½áÊø³ÌĞòĞ´Èë¿ªÆôflash±£»¤
+		write_block(0);                                                                     //å¤‡ä»½ç¬¬ä¸€å—flash
+		for(temp=1;temp<10;temp++)                                                          //æ“¦é™¤10å—
+		FLASH_ErasePage(PLC_RAM_ADDR+temp*0x800);                                           //æ“¦é™¤flash
+		FLASH_Lock();                                                                       //ç»“æŸç¨‹åºå†™å…¥å¼€å¯flashä¿æŠ¤
 	}
-/*******************************************PLCÇåÀíÊı¾İÔª¼şÎ»*********************************************/
+/*******************************************PLCæ¸…ç†æ•°æ®å…ƒä»¶ä½*********************************************/
    if(mode==2)
 	 {
-	   for(Erasure_plc_16BitBuf=0x4000;Erasure_plc_16BitBuf<0x7E7E;Erasure_plc_16BitBuf+=2)           // Çå³ıD0000-D7999
+	   for(Erasure_plc_16BitBuf=0x4000;Erasure_plc_16BitBuf<0x7E7E;Erasure_plc_16BitBuf+=2)           // æ¸…é™¤D0000-D7999
        plc_16BitBuf[Erasure_plc_16BitBuf]=0x00;
 	 }
-/*******************************************PLCÇåÀíÎ»Ôª¼ş**************************************************/
+/*******************************************PLCæ¸…ç†ä½å…ƒä»¶**************************************************/
 	 if(mode==3)
 	 {
-	      for(Erasure_plc_16BitBuf=0x0000;Erasure_plc_16BitBuf<0x00BE;Erasure_plc_16BitBuf+=2)	    // Çå³ıM0000-M3071
+	      for(Erasure_plc_16BitBuf=0x0000;Erasure_plc_16BitBuf<0x00BE;Erasure_plc_16BitBuf+=2)	    // æ¸…é™¤M0000-M3071
         plc_16BitBuf[Erasure_plc_16BitBuf]=0x00;
 	 }
-   tx_data[1]=0x06,tx_count=1,Send_out=5;                                                 // Çå³ıÍê±Ï±¨¸æÉÏÎ»»ú
+   tx_data[1]=0x06,tx_count=1,Send_out=5;                                                 // æ¸…é™¤å®Œæ¯•æŠ¥å‘Šä¸Šä½æœº
 }
 				
 /*******************************************************************************
-º¯Êı¹¦ÄÜ£º¼ÆËãĞ£ÑéºÍ 
-±¸×¢£º 20ÓÅ»¯
+å‡½æ•°åŠŸèƒ½ï¼šè®¡ç®—æ ¡éªŒå’Œ 
+å¤‡æ³¨ï¼š 20ä¼˜åŒ–
 *******************************************************************************/
-u8 CheckSum(char * pBuf)//¼ÆËã½ÓÊÕÇøºÍĞ£Ñé
+u8 CheckSum(char * pBuf)//è®¡ç®—æ¥æ”¶åŒºå’Œæ ¡éªŒ
 { 
 	u16 i; 
 	u8 sum;
-	sum=0;		// Çë³ıºÍ¼ÇËãÆ÷
-	pBuf +=3;	// ¼ÆËãºÍ´ÓµÚÈıÎ»¿ªÊ¼
-	for(i=3;i<(rx_count-1);i++) // ¼ÆËãºÍ
+	sum=0;		// è¯·é™¤å’Œè®°ç®—å™¨
+	pBuf +=3;	// è®¡ç®—å’Œä»ç¬¬ä¸‰ä½å¼€å§‹ RX_data[3]
+	for(i=3;i<(rx_count-1);i++) // è®¡ç®—å’Œ
 	{ 
-		sum += *pBuf; // ¿ªÊ¼Ïà¼Ó
-		pBuf++;				// Ö¸Õë¼ÓÒ»
+		sum += *pBuf; // å¼€å§‹ç›¸åŠ 
+		pBuf++;				// æŒ‡é’ˆåŠ ä¸€
 	}
-	return sum;			// Êı¾İÕı³£	
+	return sum;			// æ•°æ®æ­£å¸¸	
 }
 
 /*******************************************************************************
-º¯ÊıÃû³Æ£ºvoid switch_read_data(void)  
-º¯Êı¹¦ÄÜ£º×ª»»ASCIIÂëÎªHEXÂë£¬Õ¼ÓÃÊı¾İ·¢ËÍ¼Ä´æÆ÷         
-³ö¿Ú²ÎÊı£ºÎŞ
+å‡½æ•°åç§°ï¼švoid switch_read_data(void)  
+å‡½æ•°åŠŸèƒ½ï¼šè½¬æ¢ASCIIç ä¸ºHEXç ï¼Œå ç”¨æ•°æ®å‘é€å¯„å­˜å™¨(å…±äº«)         
+å‡ºå£å‚æ•°ï¼šæ— 
 ********************************************************************************/
 void switch_read_data(void)             
 { 
@@ -292,18 +292,20 @@ void switch_read_data(void)
 	}
 }
 
-void setup_HL(void)	                     //¸ßµÍÎ»½»»»ÔÙ×ª»» £¬Ğ¡¶Ë×ª»»
+// è®¡ç®—ç¨‹åºæ“ä½œèµ·å§‹åœ°å€
+void setup_HL(void)	                     //é«˜ä½ä½äº¤æ¢å†è½¬æ¢ ï¼Œå°ç«¯è½¬æ¢
 {                                                                     
 	u8 temp;                                                            
-	temp=tx_data[3];				               //µØÖ·¸ßÎ»ËÍÈë16Î»Êı¾İÇø     
-	prog_address=temp*0x100+tx_data[2];    //¼ÆËã³ÌĞò²Ù×÷ÆğÊ¼µØÖ·       
+	temp=tx_data[3];				               //åœ°å€é«˜ä½é€å…¥16ä½æ•°æ®åŒº     
+	prog_address=temp*0x100+tx_data[2];    //è®¡ç®—ç¨‹åºæ“ä½œèµ·å§‹åœ°å€       
 }	                                                                     
 
-void setup_LH(void)	                     //Õı³£µØÖ·×ª»»
+// è®¡ç®—æ•°æ®æ“ä½œèµ·å§‹åœ°å€
+void setup_LH(void)	                     //æ­£å¸¸åœ°å€è½¬æ¢
 { 
 	u8 temp;
-	temp=tx_data[3];				              //µØÖ·¸ßÎ»ËÍÈë16Î»Êı¾İÇø
-	data_address=temp*0x100+tx_data[4];  //¼ÆËãÊı¾İ²Ù×÷ÆğÊ¼µØÖ·
+	temp=tx_data[3];				              //åœ°å€é«˜ä½é€å…¥16ä½æ•°æ®åŒº
+	data_address=temp*0x100+tx_data[4];  //è®¡ç®—æ•°æ®æ“ä½œèµ·å§‹åœ°å€
 }
 
 typedef union                           
@@ -312,23 +314,23 @@ typedef union
 	char data1[2];
 } usart_data;
 
-// 1122×¢ÊÍ£¬//¶ÁÈ¡PLCĞÍºÅ£¬Ö¸Áî¡°30¡±
+// 1122æ³¨é‡Šï¼Œ//è¯»å–PLCå‹å·ï¼ŒæŒ‡ä»¤â€œ30â€
 void read_plc_tyte(u8 addr)                                  
 {
 	u16 temp;
 	u8 temp_sum; 
 	usart_data plc_type;
 	
-	plc_type.data=special_d[addr];                             //PLCĞÍºÅ
-	tx_data[1]=0x02;                                           //±¨ÎÄ¿ªÊ¼	02
+	plc_type.data=special_d[addr];                             //PLCå‹å·
+	tx_data[1]=0x02;                                           //æŠ¥æ–‡å¼€å§‹	02
 	temp_sum=0;
 	for(temp=0;temp<data_size;temp++)
 	{ 
-		tx_data[temp*2+2]=Ascll[plc_type.data1[temp]/0x10]; //È¡×Ö½Ú¸ßÎ»
-		tx_data[temp*2+3]=Ascll[plc_type.data1[temp]%0x10]; //È¡×Ö½ÚµÍÎ»
+		tx_data[temp*2+2]=Ascll[plc_type.data1[temp]/0x10]; //å–å­—èŠ‚é«˜ä½
+		tx_data[temp*2+3]=Ascll[plc_type.data1[temp]%0x10]; //å–å­—èŠ‚ä½ä½
 		temp_sum+=tx_data[temp*2+2]+tx_data[temp*2+3];
 	}
-	tx_data[temp*2+2]=0x03;                                     //±¨ÎÄ½áÊø	03
+	tx_data[temp*2+2]=0x03;                                     //æŠ¥æ–‡ç»“æŸ	03
 	temp_sum+=0x03;
 	tx_data[temp*2+3]=Ascll[temp_sum/0x10];
 	tx_data[temp*2+4]=Ascll[temp_sum%0x10]; 
@@ -337,10 +339,10 @@ void read_plc_tyte(u8 addr)
 
 
 /*******************************************************************************
-º¯ÊıÃû³Æ£PPLC_Comm_Byte
-º¯Êı¹¦ÄÜ£ºÍ¨ĞÅ×Ö½ÚµØÖ·ÖØ¶¨Òå¼°Ö´ĞĞ
-Èë¿Ú²ÎÊı£ºCmdÃüÁî          
-³ö¿Ú²ÎÊı£ºÓ³ÉäµÄÊµ¼ÊµØÖ·(16BITµØÖ·)
+å‡½æ•°åç§°î––PLC_Comm_Byte
+å‡½æ•°åŠŸèƒ½ï¼šé€šä¿¡å­—èŠ‚åœ°å€é‡å®šä¹‰åŠæ‰§è¡Œ
+å…¥å£å‚æ•°ï¼šCmdå‘½ä»¤          
+å‡ºå£å‚æ•°ï¼šæ˜ å°„çš„å®é™…åœ°å€(16BITåœ°å€)
 ********************************************************************************/
 u16 PLC_Comm_Byte(u16 comm_add)
 {
@@ -373,11 +375,11 @@ u16 PLC_Comm_Byte(u16 comm_add)
 //			return comm_add-0x01C0;
 //	else if(comm_add>=0x0180&&comm_add<=0x0196) // Y000-Y267
 //			return comm_add-0x00E0; 
-//	else if(comm_add>=0x0200&&comm_add<=0x021F) // T00-T255  OVER´¥µã
+//	else if(comm_add>=0x0200&&comm_add<=0x021F) // T00-T255  OVERè§¦ç‚¹
 //			return comm_add-0x0140;
-//	else if(comm_add>=0x0500&&comm_add<=0x051F) // T00-T255  Enable ÏßÈ¦
+//	else if(comm_add>=0x0500&&comm_add<=0x051F) // T00-T255  Enable çº¿åœˆ
 //			return comm_add-0x0240; 
-//	else if(comm_add>=0x01E0&&comm_add<=0x01FF) // C00-C255  OVER´¥µã
+//	else if(comm_add>=0x01E0&&comm_add<=0x01FF) // C00-C255  OVERè§¦ç‚¹
 //			return comm_add-0x0020;
 //	else if(comm_add<=0x00BF) // M0000-M1535 
 //			return comm_add+0x0100;
@@ -385,15 +387,15 @@ u16 PLC_Comm_Byte(u16 comm_add)
 //			return comm_add+0x0440;
 //	else if(comm_add>=0x01C0&&comm_add<=0x01DF) // M8000-M8255 
 //			return comm_add+0x0020;
-	else // ÎŞĞ§µØÖ·
+	else // æ— æ•ˆåœ°å€
 			return comm_add;                                              
 }
 
 /*******************************************************************************
-º¯ÊıÃû³Æ£ºPLC_Com_BIT
-º¯Êı¹¦ÄÜ£ºÍ¨ĞÅÎ»µØÖ·ÖØ¶¨Òå¼°Ö´ĞĞ
-Èë¿Ú²ÎÊı£ºCmdÃüÁî          
-³ö¿Ú²ÎÊı£ºÓ³ÉäµÄÊµ¼ÊµØÖ·(BITµØÖ·)
+å‡½æ•°åç§°ï¼šPLC_Com_BIT
+å‡½æ•°åŠŸèƒ½ï¼šé€šä¿¡ä½åœ°å€é‡å®šä¹‰åŠæ‰§è¡Œ
+å…¥å£å‚æ•°ï¼šCmdå‘½ä»¤          
+å‡ºå£å‚æ•°ï¼šæ˜ å°„çš„å®é™…åœ°å€(BITåœ°å€)
 ********************************************************************************/
 u16 PLC_Com_BIT(u16 addr)        
 { 
@@ -412,13 +414,13 @@ u16 PLC_Com_BIT(u16 addr)
 	 return (addr-0x6700); 
  else if((addr>=0x6B00)&&(addr<=0x76FF)) // S1024-S4095 *
 	 return (addr-0X5700); 
- else if((addr>=0x9800)&&(addr<=0x99FF)) // T00-T255 Enable ÏßÈ¦ *
+ else if((addr>=0x9800)&&(addr<=0x99FF)) // T00-T255 Enable çº¿åœˆ *
 	 return (addr-0X7200); 
- else if((addr>=0x9700)&&(addr<=0x97FF)) // C00-C255 Enable ÏßÈ¦ *
+ else if((addr>=0x9700)&&(addr<=0x97FF)) // C00-C255 Enable çº¿åœˆ *
 	 return (addr-0X7200); 
- else if((addr>=0x6300)&&(addr<=0x64FF)) // T00-T255 OVER   ´¥µã *
+ else if((addr>=0x6300)&&(addr<=0x64FF)) // T00-T255 OVER   è§¦ç‚¹ *
 	 return (addr-0X5D00); 
- else if((addr>=0x6200)&&(addr<=0x62FF)) // C00-C255	OVER   ´¥µã	*
+ else if((addr>=0x6200)&&(addr<=0x62FF)) // C00-C255	OVER   è§¦ç‚¹	*
 	 return (addr-0X5400); 
 
 //	/*FX2N*/
@@ -433,42 +435,42 @@ u16 PLC_Com_BIT(u16 addr)
 //	else if((addr>=0x1400)&&(addr<=0x17E7)) 
 //		return (addr-0X1400); //S00-S999	
 //	else if((addr>=0x2800)&&(addr<=0x28FF)) 
-//		return (addr-0X1200); //T00-T255 Enable ÏßÈ¦
+//		return (addr-0X1200); //T00-T255 Enable çº¿åœˆ
 //	else if((addr>=0x1000)&&(addr<=0x10FF)) 
-//		return (addr-0X0A00); //T00-T255 OVER   ´¥µã
+//		return (addr-0X0A00); //T00-T255 OVER   è§¦ç‚¹
 //	else if((addr>=0x0E00)&&(addr<=0x0EFF)) 
 //		return (addr+0X0100); //M8000-M8255
 //	else if((addr>=0x0F00)&&(addr<=0x0FFF)) 
-//		return (addr-0X0100); //C00-C255 OVER´¥µã
+//		return (addr-0X0100); //C00-C255 OVERè§¦ç‚¹
 	else  return addr;
 }
 
 
 //=======================================================================================================
-// º¯ÊıÃû³Æ:  void READ_data(void)
-// ¹¦ÄÜÃèÊö£º ¶ÁÊı¾İ  X,Y,M,S,T,C,D   
-// Êä¡¡Èë:   void  
-// Êä¡¡³ö:   void   
-// È«¾Ö±äÁ¿:  
+// å‡½æ•°åç§°:  void READ_data(void)
+// åŠŸèƒ½æè¿°ï¼š è¯»æ•°æ®  X,Y,M,S,T,C,D   
+// è¾“ã€€å…¥:   void  
+// è¾“ã€€å‡º:   void   
+// å…¨å±€å˜é‡:  
 
 //-------------------------------------------------------------------------------------------------------
-// ĞŞ¸ÄÈË:
-// ÈÕ¡¡ÆÚ:
-// ±¸  ×¢: PLC_Comm_Byte»ñÈ¡FX0N±à³Ì¿ÚÍ¨Ñ¶·ÃÎÊÊ±µÄÄÚ²¿ÈíÔª¼şµØÖ·£¬S X Y T M C M8£¬ ¡¾£¿ T C16 C32 D8 D D1000 ¡¿
+// ä¿®æ”¹äºº:
+// æ—¥ã€€æœŸ:
+// å¤‡  æ³¨: PLC_Comm_Byteè·å–FX0Nç¼–ç¨‹å£é€šè®¯è®¿é—®æ—¶çš„å†…éƒ¨è½¯å…ƒä»¶åœ°å€ï¼ŒS X Y T M C M8ï¼Œ ã€ï¼Ÿ T C16 C32 D8 D D1000 ã€‘
 //=======================================================================================================
-void read_other_data(void)	                                       //Ö¸Áî¡°30¡±
+void read_other_data(void)	                                       //æŒ‡ä»¤â€œ30â€
 {
 	u16 i;
 	u8 temp_sum;
-	tx_data[1]=0x02;                                                 //±¨ÎÄ¿ªÊ¼
+	tx_data[1]=0x02;                                                 //æŠ¥æ–‡å¼€å§‹
 	temp_sum=0;
 	for(i=0;i<data_size;i++)
 	{ 
-		tx_data[i*2 + 2]=Ascll[PLC_RW_RAM_8BIT(PLC_Comm_Byte(i + prog_address))/0x10];//È¡×Ö½Ú¸ßÎ»
-		tx_data[i*2 + 3]=Ascll[PLC_RW_RAM_8BIT(PLC_Comm_Byte(i + prog_address))%0x10];//È¡×Ö½ÚµÍÎ»
+		tx_data[i*2 + 2]=Ascll[PLC_RW_RAM_8BIT(PLC_Comm_Byte(i + prog_address))/0x10];//å–å­—èŠ‚é«˜ä½
+		tx_data[i*2 + 3]=Ascll[PLC_RW_RAM_8BIT(PLC_Comm_Byte(i + prog_address))%0x10];//å–å­—èŠ‚ä½ä½
 		temp_sum+=tx_data[i*2+2]+tx_data[i*2+3];
 	}
-	tx_data[i*2 + 2]=0x03;                                          //±¨ÎÄ½áÊø	03
+	tx_data[i*2 + 2]=0x03;                                          //æŠ¥æ–‡ç»“æŸ	03
 	temp_sum+=0x03;
 	tx_data[i*2 + 3]=Ascll[temp_sum/0x10];
 	tx_data[i*2 + 4]=Ascll[temp_sum%0x10]; 
@@ -476,110 +478,110 @@ void read_other_data(void)	                                       //Ö¸Áî¡°30¡±
 }
 
 //=======================================================================================================
-// º¯ÊıÃû³Æ:  void READ_data(void)
-// ¹¦ÄÜÃèÊö£º Ğ´Êı¾İ  X,Y,M,S,T,C,D   
-// Êä¡¡Èë:   void  
+// å‡½æ•°åç§°:  void READ_data(void)
+// åŠŸèƒ½æè¿°ï¼š å†™æ•°æ®  X,Y,M,S,T,C,D   
+// è¾“ã€€å…¥:   void  
 
 //-------------------------------------------------------------------------------------------------------
-// ĞŞ¸ÄÈË:
-// ÈÕ¡¡ÆÚ:
-// ±¸  ×¢: 
+// ä¿®æ”¹äºº:
+// æ—¥ã€€æœŸ:
+// å¤‡  æ³¨: 
 //=======================================================================================================
-void PC_WRITE_byte(void)                       //Ğ´×Ö
+void PC_WRITE_byte(void)                       //å†™å­—
 { 
 	u16 temp;
-	prog_address=tx_data[2]*0x100+tx_data[3]+4;//¼ÆËãÊı¾İ²Ù×÷ÆğÊ¼µØÖ·
+	prog_address=tx_data[2]*0x100+tx_data[3]+4;//è®¡ç®—æ•°æ®æ“ä½œèµ·å§‹åœ°å€
 	for(temp=0;temp<data_size;temp++)
 	{
 		PLC_RW_RAM_8BIT(PLC_Comm_Byte(temp+prog_address))=tx_data[5+temp];
 	}
-	tx_data[1]=0x06,tx_count=1;                //±¨¸æÉÏÎ»»ú
+	tx_data[1]=0x06,tx_count=1;                //æŠ¥å‘Šä¸Šä½æœº
 }
 
 //=======================================================================================================
-// º¯ÊıÃû³Æ:  void FORCE_ON_data(void)   
-// ¹¦ÄÜÃèÊö£º FORCE ON  X,Y,M,S,T,C
-// Êä¡¡Èë:   void  
-// Êä¡¡³ö:   void   
+// å‡½æ•°åç§°:  void FORCE_ON_data(void)   
+// åŠŸèƒ½æè¿°ï¼š FORCE ON  X,Y,M,S,T,C
+// è¾“ã€€å…¥:   void  
+// è¾“ã€€å‡º:   void   
 
 //-------------------------------------------------------------------------------------------------------
-// ĞŞ¸ÄÈË:
-// ÈÕ¡¡ÆÚ:
-// ±¸  ×¢: 
+// ä¿®æ”¹äºº:
+// æ—¥ã€€æœŸ:
+// å¤‡  æ³¨: 
 //=======================================================================================================
-void PC_FORCE_ON(void)	                                //Ç¿ÖÆ  38 ON
+void PC_FORCE_ON(void)	                                //å¼ºåˆ¶  38 ON
 { 
-	PLC_BIT_ON(PLC_Com_BIT(tx_data[2]*0x100+tx_data[3]));//¼ÆËãÊı¾İ²Ù×÷ÆğÊ¼µØÖ·
+	PLC_BIT_ON(PLC_Com_BIT(tx_data[2]*0x100+tx_data[3]));//è®¡ç®—æ•°æ®æ“ä½œèµ·å§‹åœ°å€
 	tx_data[1]=0x06,tx_count=1;  
 }
 
 //======================================================================================================
-// º¯ÊıÃû³Æ:  void FORCE_ON_data(void)   
-// ¹¦ÄÜÃèÊö£º FORCE OFF  X,Y,M,S,T,C
-// Êä¡¡Èë:   void  
-// Êä¡¡³ö:   void   
-// È«¾Ö±äÁ¿:  
+// å‡½æ•°åç§°:  void FORCE_ON_data(void)   
+// åŠŸèƒ½æè¿°ï¼š FORCE OFF  X,Y,M,S,T,C
+// è¾“ã€€å…¥:   void  
+// è¾“ã€€å‡º:   void   
+// å…¨å±€å˜é‡:  
 
 //------------------------------------------------------------------------------------------------------
-// ĞŞ¸ÄÈË:
-// ÈÕ¡¡ÆÚ:
-// ±¸  ×¢: 
+// ä¿®æ”¹äºº:
+// æ—¥ã€€æœŸ:
+// å¤‡  æ³¨: 
 //=======================================================================================================
-void PC_FORCE_OFF(void)	                      //Ç¿ÖÆ  37  OFF 
+void PC_FORCE_OFF(void)	                      //å¼ºåˆ¶  37  OFF 
 { 
-	PLC_BIT_OFF(PLC_Com_BIT(tx_data[2]*0x100+tx_data[3]));//¼ÆËãÊı¾İ²Ù×÷ÆğÊ¼µØÖ·
+	PLC_BIT_OFF(PLC_Com_BIT(tx_data[2]*0x100+tx_data[3]));//è®¡ç®—æ•°æ®æ“ä½œèµ·å§‹åœ°å€
 	tx_data[1]=0x06,tx_count=1;   
 }
 
-void PC_READ_byte(void)	                        //¶Á×Ö
+void PC_READ_byte(void)	                        //è¯»å­—
 {
-	prog_address=tx_data[2]*0x100+tx_data[3];     //¼ÆËãÊı¾İ²Ù×÷ÆğÊ¼µØÖ·
+	prog_address=tx_data[2]*0x100+tx_data[3];     //è®¡ç®—æ•°æ®æ“ä½œèµ·å§‹åœ°å€
 	switch(prog_address)
 	{ 
-		case 0x0ECA: read_plc_tyte(101);  break;  //¶ÁPLC TYPE      ´«ÈË¼Ç£¬20161122×¢ÊÍ£¬D8101
-		case 0x0E02: read_plc_tyte(1);    break;  //¶ÁPLC TYPE      ´«ÈË¼Ç£¬20161122×¢ÊÍ£¬D8001
+		case 0x0ECA: read_plc_tyte(101);  break;  //è¯»PLC TYPE      ä¼ äººè®°ï¼Œ20161122æ³¨é‡Šï¼ŒD8101
+		case 0x0E02: read_plc_tyte(1);    break;  //è¯»PLC TYPE      ä¼ äººè®°ï¼Œ20161122æ³¨é‡Šï¼ŒD8001
 		default: read_other_data();       break;
 	}
 }
 
 
-void EPC_FORCE_ON(void)	        //Ê¹ÓÃÀ©Õ¹¹¦ÄÜ"E"Ç¿ÖÆON
+void EPC_FORCE_ON(void)	        //ä½¿ç”¨æ‰©å±•åŠŸèƒ½"E"å¼ºåˆ¶ON
 {  
    switch(prog_address)
    {
-			case 0x6023: PLC_RW_RAM_8BIT(0X01E0)=0x09;  break;  // Ô¶³Ì²Ù×÷ÇëÇóÊÇ·ñ¿ÉÒÔ½øĞĞ
-	    case 0x6024: // Ô¶³Ì²Ù×÷ĞèÒªÔËĞĞ
+			case 0x6023: PLC_RW_RAM_8BIT(0X01E0)=0x09;  break;  // è¿œç¨‹æ“ä½œè¯·æ±‚æ˜¯å¦å¯ä»¥è¿›è¡Œ
+	    case 0x6024: // è¿œç¨‹æ“ä½œéœ€è¦è¿è¡Œ
 			{
 				PLC_RW_RAM_8BIT(0X01E0)=0x09;  
 				Write_Pro_flag = 0;  
 			  break;  
 			}
-	    case 0x6025: PLC_RW_RAM_8BIT(0X01E0)=0x0A;  break;  // Ô¶³Ì²Ù×÷ĞèÒªÍ£Ö¹
-      default:     PLC_BIT_ON(PLC_Com_BIT(prog_address));break;  // ÆäËü²Ù×÷ÇøÓò
+	    case 0x6025: PLC_RW_RAM_8BIT(0X01E0)=0x0A;  break;  // è¿œç¨‹æ“ä½œéœ€è¦åœæ­¢
+      default:     PLC_BIT_ON(PLC_Com_BIT(prog_address));break;  // å…¶å®ƒæ“ä½œåŒºåŸŸ
 	 }
    tx_data[1]=0x06,tx_count=1;
 }
 
-void EPC_FORCE_OFF(void)	  //Ê¹ÓÃÀ©Õ¹¹¦ÄÜ"E"Ç¿ÖÆOFF 
+void EPC_FORCE_OFF(void)	  //ä½¿ç”¨æ‰©å±•åŠŸèƒ½"E"å¼ºåˆ¶OFF 
 { 
   PLC_BIT_OFF(PLC_Com_BIT(prog_address));
   tx_data[1]=0x06,tx_count=1;
 }  
 
-void PC_READ_Parameter(void)                                  //¶ÁÅäÖÃ	  E00
+void PC_READ_Parameter(void)                                  //è¯»é…ç½®	  E00
 {
   u16 temp,temp_bit,temp_addr,mov_bit,temp1;
   u8 temp_sum;
   u8 send,monitor,monitor1,monitor2; 
-  tx_data[1]=0x02;                                             //±¨ÎÄ¿ªÊ¼
+  tx_data[1]=0x02;                                             //æŠ¥æ–‡å¼€å§‹
   temp_sum=0;
-  prog_address=PLC_Comm_Byte(tx_data[3]*0x100+tx_data[4]);       //¼ÆËãÊı¾İ²Ù×÷ÆğÊ¼µØÖ·
-  if((prog_address==0x1790)||(prog_address==0x17D0))             //ÇëÇó¶Á¼à¿ØÊı¾İÇø0X1790 Óë 0X17D0µØÖ·
+  prog_address=PLC_Comm_Byte(tx_data[3]*0x100+tx_data[4]);       //è®¡ç®—æ•°æ®æ“ä½œèµ·å§‹åœ°å€
+  if((prog_address==0x1790)||(prog_address==0x17D0))             //è¯·æ±‚è¯»ç›‘æ§æ•°æ®åŒº0X1790 ä¸ 0X17D0åœ°å€
   {
 		  if(prog_address==0x1790)
       {
-   	     monitor1=PLC_RAM8(0x20002400);	                         //¶Á³öĞèÒª¼à¿Ø×ÖÊıÁ¿
-	       for(temp1=monitor=0;monitor<monitor1;monitor++)         //¶Á¼à¿Ø×ÖÊı¾İ
+   	     monitor1=PLC_RAM8(0x20002400);	                         //è¯»å‡ºéœ€è¦ç›‘æ§å­—æ•°é‡
+	       for(temp1=monitor=0;monitor<monitor1;monitor++)         //è¯»ç›‘æ§å­—æ•°æ®
 	       { 
 					  temp_bit=PLC_Comm_Byte(plc_16BitBuf[0X0A02+monitor])/2;
 					  if(0x7FE0==temp_bit)
@@ -589,31 +591,31 @@ void PC_READ_Parameter(void)                                  //¶ÁÅäÖÃ	  E00
 							plc_16BitBuf[0x0BC8+temp1]=plc_16BitBuf[temp_bit];temp1++;
 						}
 						else
-				    plc_16BitBuf[0x0BC8+temp1]=plc_16BitBuf[temp_bit];temp1++;//½«ĞèÒªµÄÊı¾İ´«µ½»º´æ		
-					  if((temp_bit>=0x600)&&(temp_bit<=0x66E))             //Ö÷ÒªÊÇC200-C255ÒÔºóµÄµØÖ·ÊÇ32Î»µÄ 
+				    plc_16BitBuf[0x0BC8+temp1]=plc_16BitBuf[temp_bit];temp1++;//å°†éœ€è¦çš„æ•°æ®ä¼ åˆ°ç¼“å­˜		
+					  if((temp_bit>=0x600)&&(temp_bit<=0x66E))             //ä¸»è¦æ˜¯C200-C255ä»¥åçš„åœ°å€æ˜¯32ä½çš„ 
 					  {   
-						  plc_16BitBuf[0x1790/2+temp1]=plc_16BitBuf[temp_bit+1];   //½«ĞèÒªµÄÊı¾İ´«µ½»º´æ
+						  plc_16BitBuf[0x1790/2+temp1]=plc_16BitBuf[temp_bit+1];   //å°†éœ€è¦çš„æ•°æ®ä¼ åˆ°ç¼“å­˜
 						  temp1++;
 					  }							
 		     }
-	       monitor2=PLC_RAM8(0x20002402);                          //¶Á³öĞèÒª¼à¿ØÎ»ÊıÁ¿
+	       monitor2=PLC_RAM8(0x20002402);                          //è¯»å‡ºéœ€è¦ç›‘æ§ä½æ•°é‡
 				 temp1=temp1+16;                                         //
-	       for(monitor1=0;monitor1<monitor2;monitor1++)            //¶Á¼à¿ØÎ»Êı¾İ
+	       for(monitor1=0;monitor1<monitor2;monitor1++)            //è¯»ç›‘æ§ä½æ•°æ®
 	       {  
 						temp_addr=PLC_Com_BIT(plc_16BitBuf[0x0A02+monitor+monitor1]);
 		        temp_bit=plc_16BitBuf[temp_addr/0x10];
 		        mov_bit = temp_addr%0x10;
 		        if((temp_bit&(1<<mov_bit))==(1<<mov_bit))
-		        plc_16BitBuf[0x0BC8+temp1+monitor1/0x10]|=1<<(monitor1%0x10);//´®¿Ú»º´æÊı¾İ	
+		        plc_16BitBuf[0x0BC8+temp1+monitor1/0x10]|=1<<(monitor1%0x10);//ä¸²å£ç¼“å­˜æ•°æ®	
 			      else plc_16BitBuf[0x0BC8+temp1+monitor1/0x10]&=~(1<<(monitor1%0x10));	      					
 		     }
 	     }
    }
-	 for(temp=0;temp<data_size;temp++)	    //¶ÁRAM
+	 for(temp=0;temp<data_size;temp++)	    //è¯»RAM
    { 
 			send=PLC_RW_RAM_8BIT(prog_address+temp);
-	    tx_data[temp*2+2]=Ascll[send/0x10]; //È¡×Ö½Ú¸ßÎ»
-      tx_data[temp*2+3]=Ascll[send%0x10]; //È¡×Ö½ÚµÍÎ»
+	    tx_data[temp*2+2]=Ascll[send/0x10]; //å–å­—èŠ‚é«˜ä½
+      tx_data[temp*2+3]=Ascll[send%0x10]; //å–å­—èŠ‚ä½ä½
 	    temp_sum+=tx_data[temp*2+2]+tx_data[temp*2+3];
    }
    tx_data[temp*2+2]=0x03;    //
@@ -623,29 +625,29 @@ void PC_READ_Parameter(void)                                  //¶ÁÅäÖÃ	  E00
    tx_count=temp*2+4;
 }
 
-void PC_WRITE_Parameter(void)                //Ğ´ÅäÖÃ	  E10
+void PC_WRITE_Parameter(void)                //å†™é…ç½®	  E10
 {  
 	u16 temp;
-	prog_address=tx_data[3]*0x100+tx_data[4];  //¼ÆËãÊı¾İ²Ù×÷ÆğÊ¼µØÖ·
+	prog_address=tx_data[3]*0x100+tx_data[4];  //è®¡ç®—æ•°æ®æ“ä½œèµ·å§‹åœ°å€
 	for(temp=0;temp<data_size;temp++)	         //write  RAM
 	{
 	    PLC_RW_RAM_8BIT(PLC_Comm_Byte(prog_address+temp))=tx_data[6+temp];
 	}
-	tx_data[1]=0x06,tx_count=1; //±¨¸æÉÏÎ»»ú
+	tx_data[1]=0x06,tx_count=1; //æŠ¥å‘Šä¸Šä½æœº
 }
  
 
-void PC_READ_PORG(void)	          //¶Á³ÌĞòE01
+void PC_READ_PORG(void)	          //è¯»ç¨‹åºE01
 {
 	u16 temp;
 	u8 temp_sum; 
-	tx_data[1]=0x02;                 //±¨ÎÄ¿ªÊ¼
+	tx_data[1]=0x02;                 //æŠ¥æ–‡å¼€å§‹
 	temp_sum=0;
-	data_address-=0x8000;	           //¶ÁFLASH µØÖ·¼õ0x8000µÈÓÚÊµ¼ÊÎ»ÖÃ
+	data_address-=0x8000;	           //è¯»FLASH åœ°å€å‡0x8000ç­‰äºå®é™…ä½ç½®
 	for(temp=0;temp<data_size;temp++)
 	{ 
-		tx_data[temp*2+2]=Ascll[plc_programCodeBuf[data_address+temp]/0x10]; //È¡×Ö½Ú¸ßÎ»
-		tx_data[temp*2+3]=Ascll[plc_programCodeBuf[data_address+temp]%0x10]; //È¡×Ö½ÚµÍÎ»
+		tx_data[temp*2+2]=Ascll[plc_programCodeBuf[data_address+temp]/0x10]; //å–å­—èŠ‚é«˜ä½
+		tx_data[temp*2+3]=Ascll[plc_programCodeBuf[data_address+temp]%0x10]; //å–å­—èŠ‚ä½ä½
 		temp_sum+=tx_data[temp*2+2]+tx_data[temp*2+3];
 	}
 	tx_data[temp*2+2]=0x03;  
@@ -655,28 +657,28 @@ void PC_READ_PORG(void)	          //¶Á³ÌĞòE01
 	tx_count=temp*2+4;
 }
 
-//  ÌİĞÎÍ¼ÏÂÔØ
-void PC_WRITE_PORG(void)	                           //Ğ´³ÌĞò E11 
+//  æ¢¯å½¢å›¾ä¸‹è½½
+void PC_WRITE_PORG(void)	                           //å†™ç¨‹åº E11 
 {  
 	 u16 i;
-   prog_address=tx_data[3]*0x100+tx_data[4];         //¼ÆËãÊı¾İ²Ù×÷ÆğÊ¼µØÖ·
+   prog_address=tx_data[3]*0x100+tx_data[4];         //è®¡ç®—æ•°æ®æ“ä½œèµ·å§‹åœ°å€
 	 
 	 PLC_RW_RAM_8BIT(0X01E0)=0x0A; 
-	 Write_Pro_flag = 1;			   //·ÀÖ¹ÔÚÏÂÔØ¹ı³ÌÖĞ³ÌĞòÔËĞĞ ADD 
+	 Write_Pro_flag = 1;			   //é˜²æ­¢åœ¨ä¸‹è½½è¿‡ç¨‹ä¸­ç¨‹åºè¿è¡Œ ADD 
 	
-	 edit_prog=0;                                      //°Ñ³ÌĞò±à¼­Çå³ı,ÒòÎªĞ´³ÌĞòÊ±¿ÉÄÜ´æÔÚPµØÖ··¢Éú±ä»¯£¬PLCÓ¦¼ÆËãPµØÖ·
-	 prog_address-=0x8000;                             //µØÖ·¼õ0X8000µÈÓÚÊµ¼ÊÎ»ÖÃ
+	 edit_prog=0;                                      //æŠŠç¨‹åºç¼–è¾‘æ¸…é™¤,å› ä¸ºå†™ç¨‹åºæ—¶å¯èƒ½å­˜åœ¨Påœ°å€å‘ç”Ÿå˜åŒ–ï¼ŒPLCåº”è®¡ç®—Påœ°å€
+	 prog_address-=0x8000;                             //åœ°å€å‡0X8000ç­‰äºå®é™…ä½ç½®
 	 for(i=0;i<data_size;i++)
 	 {
-		    block_contol[0]=(prog_address+i)/0x800;	 //Ã¿Ò»¿éÕ¼ÓÃµÄµØÖ· 0X800£½2K ×Ö½Ú
-	      if(block_contol[0]==block_contol[1])			   //ÊÇ·ñĞèÒªÌø¿é£¬
+		    block_contol[0]=(prog_address+i)/0x800;	 //æ¯ä¸€å—å ç”¨çš„åœ°å€ 0X800ï¼2K å­—èŠ‚
+	      if(block_contol[0]==block_contol[1])			   //æ˜¯å¦éœ€è¦è·³å—ï¼Œ
 	      {
-			    prog_write_buffer[(prog_address+i)-block_contol[0]*0x800]=tx_data[6+i];  //½«Êı¾İĞ´Èë»º´æÖĞ
+			    prog_write_buffer[(prog_address+i)-block_contol[0]*0x800]=tx_data[6+i];  //å°†æ•°æ®å†™å…¥ç¼“å­˜ä¸­
 	      }
-		    else							                           //ĞèÒªÌø¿é´¦Àí
+		    else							                           //éœ€è¦è·³å—å¤„ç†
 		    {
-			    write_block(block_contol[1]);              //½«Ç°Ò»¿éĞ´Èëµ½FLASH
-		      backup_block(block_contol[0]);             //±¸·İĞèÒªĞ´µÄFLASH¿é
+			    write_block(block_contol[1]);              //å°†å‰ä¸€å—å†™å…¥åˆ°FLASH
+		      backup_block(block_contol[0]);             //å¤‡ä»½éœ€è¦å†™çš„FLASHå—
 		      block_contol[1]=block_contol[0];
 		      prog_write_buffer[(prog_address+i)-block_contol[0]*0x800]=tx_data[6+i];
 		    }
@@ -684,7 +686,7 @@ void PC_WRITE_PORG(void)	                           //Ğ´³ÌĞò E11
    tx_data[1]=0x06,tx_count=1;
 }
 
-static u16 find_data(u16 addr,u16 find_data)             //²éÕÒÊı¾İµØÖ·£¬²¢·µ»ØÕÒµ½µÄÊı¾İµØÖ·
+static u16 find_data(u16 addr,u16 find_data)             //æŸ¥æ‰¾æ•°æ®åœ°å€ï¼Œå¹¶è¿”å›æ‰¾åˆ°çš„æ•°æ®åœ°å€
 {
 	 u8 find_ok,data_H,data_L;
    find_ok=5;
@@ -693,23 +695,23 @@ static u16 find_data(u16 addr,u16 find_data)             //²éÕÒÊı¾İµØÖ·£¬²¢·µ»ØÕ
 	 addr-=0x8000;
    do{
 	      if((plc_programCodeBuf[addr]==data_L)&&(plc_programCodeBuf[addr+1]==data_H))
-	      find_ok=0;		                                   //ÕÒµ½ĞèÒªµÄÖ¸Áî
+	      find_ok=0;		                                   //æ‰¾åˆ°éœ€è¦çš„æŒ‡ä»¤
 	      else
 	      addr+=2;
 		    if(addr>(0xFD5C-0x8000))
-		    find_ok=1;                                       //ÔÚÓĞĞ§µÄ·¶Î§ÄÚÃ»ÓĞÕÒµ½ENDÖ¸Áî
+		    find_ok=1;                                       //åœ¨æœ‰æ•ˆçš„èŒƒå›´å†…æ²¡æœ‰æ‰¾åˆ°ENDæŒ‡ä»¤
 	   }while(find_ok>3);
 	 
 	return addr+0X8000;
 }
  
-static void find_data_address(void)       //²éÕÒÉÏÎ»»úĞèÒªµÄÖ¸ÁîµØÖ·
+static void find_data_address(void)       //æŸ¥æ‰¾ä¸Šä½æœºéœ€è¦çš„æŒ‡ä»¤åœ°å€
 { 
 	   u8 temp_sum,data_H,data_L;  
-		 data_L=tx_data[5];	           //ĞèÒª²éÕÒÊı¾İµÄÄÚÈİµÍÎ»	
-     data_H=tx_data[6];            //ĞèÒª²éÕÒÊı¾İµÄÄÚÈİ¸ßÎ»
-	   data_address=find_data(data_address,data_H*0X100+data_L);	//¶ÁFLASH
-	   tx_data[1]=0x02;              //±¨ÎÄ¿ªÊ¼
+		 data_L=tx_data[5];	           //éœ€è¦æŸ¥æ‰¾æ•°æ®çš„å†…å®¹ä½ä½	
+     data_H=tx_data[6];            //éœ€è¦æŸ¥æ‰¾æ•°æ®çš„å†…å®¹é«˜ä½
+	   data_address=find_data(data_address,data_H*0X100+data_L);	//è¯»FLASH
+	   tx_data[1]=0x02;              //æŠ¥æ–‡å¼€å§‹
      temp_sum=0;
 	   tx_data[2]=0x31;
 	   temp_sum+=tx_data[2];
@@ -735,74 +737,74 @@ void mov_flash(u16 addr,u8 mov_addr)
 	u16 start_addr,end_addr,backup_addr,temp,temp1,temp2,mov_byte,addr_mov; 
   static u8 offset;
   offset=mov_addr;
-  end_addr=find_data(addr+0x8000,0x000f)+mov_addr-0x8000; //ÕÒ³öENDÖ¸ÁîËùÔÚÎ»ÖÃ£¬ÔÙ¼ÓÉÏÒÆ¶¯Á¿£¬µÈÓÚ×îµ½ENDËùÔÚÎ»ÖÃ
+  end_addr=find_data(addr+0x8000,0x000f)+mov_addr-0x8000; //æ‰¾å‡ºENDæŒ‡ä»¤æ‰€åœ¨ä½ç½®ï¼Œå†åŠ ä¸Šç§»åŠ¨é‡ï¼Œç­‰äºæœ€åˆ°ENDæ‰€åœ¨ä½ç½®
   start_addr=end_addr;
   addr_mov=addr;   
-  if(addr>0x5B)            //µ±Ç°ÒÆ¶¯ÊÇ·ñ´óÓÚ0²½
+  if(addr>0x5B)            //å½“å‰ç§»åŠ¨æ˜¯å¦å¤§äº0æ­¥
 	{
-		  addr_mov-=0X5C;	     //¼õÈ¥²ÎÊıµØÖ·
+		  addr_mov-=0X5C;	     //å‡å»å‚æ•°åœ°å€
 	    end_addr-=0x5C;
-	    addr_mov/=2;		     //Ò»²½Õ¼ÓÃÁ½¸ö×Ö½Ú¡¡³ı2ÎªÖ¸µ½ÆğÊ¼×Ö½Ú
+	    addr_mov/=2;		     //ä¸€æ­¥å ç”¨ä¸¤ä¸ªå­—èŠ‚ã€€é™¤2ä¸ºæŒ‡åˆ°èµ·å§‹å­—èŠ‚
 	    end_addr/=2;
-		  addr_mov/=8;			   //Ö¸ÁîÏòÃ¿Ò»²½µÄ×³Ì¬µØÖ·
+		  addr_mov/=8;			   //æŒ‡ä»¤å‘æ¯ä¸€æ­¥çš„å£®æ€åœ°å€
 	    end_addr/=8;
 	    offset/=2;
 	    mov_byte=offset/8;
 	    offset%=8;
- 	    while(!(end_addr==addr_mov))	                               //END address and curennt addr  ÊÇ·ñÏàµÈ	 ,²»ÏàµÈĞèÒªÑ­»·
+ 	    while(!(end_addr==addr_mov))	                               //END address and curennt addr  æ˜¯å¦ç›¸ç­‰	 ,ä¸ç›¸ç­‰éœ€è¦å¾ªç¯
 	    {
-	     temp=step_address[end_addr]*0x100+step_address[end_addr-1]; //µ÷³öÇ°16Î»µÄ×³Ì¬Öµ£¬ÎªºóÃæĞèÒªÒÆ¶¯
-		   temp<<=offset;                                              //ÏòºóÒÆ¶¯Æ«ÒÆµÄµØÖ·ÓàÊı
-		   step_address[end_addr+mov_byte]=temp/0x100;		             //¸½Öµµ½Ä¿±êµØÖ·
-		   end_addr--;							                                   //µØÖ·ÏòÇ°ÒÆ8²½
+	     temp=step_address[end_addr]*0x100+step_address[end_addr-1]; //è°ƒå‡ºå‰16ä½çš„å£®æ€å€¼ï¼Œä¸ºåé¢éœ€è¦ç§»åŠ¨
+		   temp<<=offset;                                              //å‘åç§»åŠ¨åç§»çš„åœ°å€ä½™æ•°
+		   step_address[end_addr+mov_byte]=temp/0x100;		             //é™„å€¼åˆ°ç›®æ ‡åœ°å€
+		   end_addr--;							                                   //åœ°å€å‘å‰ç§»8æ­¥
 		  }
-      temp=step_address[end_addr]*0x100+step_address[end_addr-1];	 //µ÷³öÇ°16Î»µÄ×³Ì¬Öµ£¬ÎªºóÃæĞèÒªÒÆ¶¯
-      temp<<=offset;                                               //ÏòºóÒÆ¶¯Æ«ÒÆµÄµØÖ·ÓàÊı
-      step_address[end_addr+mov_byte]=temp/0x100;		               //¸½Öµµ½Ä¿±êµØÖ·	    
+      temp=step_address[end_addr]*0x100+step_address[end_addr-1];	 //è°ƒå‡ºå‰16ä½çš„å£®æ€å€¼ï¼Œä¸ºåé¢éœ€è¦ç§»åŠ¨
+      temp<<=offset;                                               //å‘åç§»åŠ¨åç§»çš„åœ°å€ä½™æ•°
+      step_address[end_addr+mov_byte]=temp/0x100;		               //é™„å€¼åˆ°ç›®æ ‡åœ°å€	    
 	}
 	end_addr=start_addr;   
 	temp=start_addr;
 do{
-     if((end_addr/0x800)==(addr/0x800))                              //Ä¿±êÒÆ¶¯Î»ÖÃÓëÊµ¼ÊÒÆ¶¯Î»ÖÃµ½ÁËÒ»¸ö¿éÂğ
-     start_addr=addr%0x800;			                                     //Èç¹ûÒÑµ½ÁËÒ»¸ö¿éÄÇÃ´ÆğÊ¼µØÖ·ÎªÄ¿±êÎ»ÖÃ¿ªÄ£
+     if((end_addr/0x800)==(addr/0x800))                              //ç›®æ ‡ç§»åŠ¨ä½ç½®ä¸å®é™…ç§»åŠ¨ä½ç½®åˆ°äº†ä¸€ä¸ªå—å—
+     start_addr=addr%0x800;			                                     //å¦‚æœå·²åˆ°äº†ä¸€ä¸ªå—é‚£ä¹ˆèµ·å§‹åœ°å€ä¸ºç›®æ ‡ä½ç½®å¼€æ¨¡
 	   else
-     start_addr=0;					                                         //Ã»µ½Ôò´Ó0¿ªÊ¼ÒÆ¶¯
-     if((temp/0x800)==(end_addr/0x800))                              //ENDËùÔÚµÄµØÖ·£¬¸úÕıÔÚÒÆ¶¯µÄµØÖ·ÊÇÔÚÒ»¸ö¿éÂğ£¬Èç¹ûÔÚÒ»¸ö¿é£¬ÔòĞèÒª½øĞĞ½áÊø¶È¶È´¦Àí
+     start_addr=0;					                                         //æ²¡åˆ°åˆ™ä»0å¼€å§‹ç§»åŠ¨
+     if((temp/0x800)==(end_addr/0x800))                              //ENDæ‰€åœ¨çš„åœ°å€ï¼Œè·Ÿæ­£åœ¨ç§»åŠ¨çš„åœ°å€æ˜¯åœ¨ä¸€ä¸ªå—å—ï¼Œå¦‚æœåœ¨ä¸€ä¸ªå—ï¼Œåˆ™éœ€è¦è¿›è¡Œç»“æŸåº¦åº¦å¤„ç†
      temp1=end_addr%0x800+1; 
 	   else
-	   temp1=2048;					                                           //Èç¹ûÃ»ÓĞÔÚÒ»¸ö¿éÖ±½Óµ½Ò»¸ö¿éµÄ½áÊøÎ»ÖÃ2048
+	   temp1=2048;					                                           //å¦‚æœæ²¡æœ‰åœ¨ä¸€ä¸ªå—ç›´æ¥åˆ°ä¸€ä¸ªå—çš„ç»“æŸä½ç½®2048
 	   backup_block(end_addr/0x800);
 	   for(temp2=start_addr;temp2<temp1+1;temp2++)
 	   {
-		   backup_addr=(end_addr/0x800)*0x800+temp2-mov_addr;            //µØÖ·ÏòÇ°Æ«ÒÆĞèÒªÒÆ¶¯µÄÁ¿
-	     prog_write_buffer[temp2]=plc_programCodeBuf[backup_addr];			  	       //±¸·İµØÖ·
+		   backup_addr=(end_addr/0x800)*0x800+temp2-mov_addr;            //åœ°å€å‘å‰åç§»éœ€è¦ç§»åŠ¨çš„é‡
+	     prog_write_buffer[temp2]=plc_programCodeBuf[backup_addr];			  	       //å¤‡ä»½åœ°å€
 	   }
-	   write_block(end_addr/0x800);                                    //½«ÒÆ¶¯¹ıµÄÊı¾İĞ´µ½FLASH
-	   end_addr-=(temp1-start_addr);                                   //Ëã³öÏÖÔÚÒÆ¶¯ºóµÄÎ»ÖÃ  
+	   write_block(end_addr/0x800);                                    //å°†ç§»åŠ¨è¿‡çš„æ•°æ®å†™åˆ°FLASH
+	   end_addr-=(temp1-start_addr);                                   //ç®—å‡ºç°åœ¨ç§»åŠ¨åçš„ä½ç½®  
 	 }while(end_addr>addr+mov_addr);   
 }
 
 
-void all_flash_unlock(void)                               //FLASHÈ«²¿½âËø
+void all_flash_unlock(void)                               //FLASHå…¨éƒ¨è§£é”
 {
   block_contol[1]=200;
   block_contol[0]=200;
   tx_data[1]=0x06,tx_count=1;
 }
 
-void all_flash_lock(void) 	                                  //FLASHÈ«²¿¼ÓËø
+void all_flash_lock(void) 	                                  //FLASHå…¨éƒ¨åŠ é”
 {
-  write_block(block_contol[1]);                               //¼ÓËøÖ®Ç°°ÑĞèÒªĞ´µÄÊı¾İĞ´µ½FLASH
+  write_block(block_contol[1]);                               //åŠ é”ä¹‹å‰æŠŠéœ€è¦å†™çš„æ•°æ®å†™åˆ°FLASH
   block_contol[1]=200;
   block_contol[0]=200;
   FLASH_Lock();
   tx_data[1]=0x06,tx_count=1;
 }
 
-void PC_OPTION_PROG(void)                                      //À©Õ¹¹¦ÄÜ "E" ´úÂë
+void PC_OPTION_PROG(void)                                      //æ‰©å±•åŠŸèƒ½ "E" ä»£ç 
 { 	
 	 u16 temp;
-	 if((rx_count==11)&&((rx_data[4]==0x37)||(rx_data[4]==0x38)))//ÊÇ·ñÎªÇ¿ÖÆ¹¦ÄÜ 
+	 if((rx_count==11)&&((rx_data[4]==0x37)||(rx_data[4]==0x38)))//æ˜¯å¦ä¸ºå¼ºåˆ¶åŠŸèƒ½ 
 	 {	
          prog_address=hex[rx_data[5]]*0x10+hex[rx_data[6]]+hex[rx_data[7]]*0x1000+hex[rx_data[8]]*0x100;
 	     if(rx_data[4]==0x37) 
@@ -812,60 +814,60 @@ void PC_OPTION_PROG(void)                                      //À©Õ¹¹¦ÄÜ "E" ´ú
 		}
 		else
 	  {
-			 setup_LH();			                                      //µ÷ÓÃËã³öµØÖ·º¯Êı
+			 setup_LH();			                                      //è°ƒç”¨ç®—å‡ºåœ°å€å‡½æ•°
 	     temp=tx_data[2];
 	     switch(temp) 
 		   { 
-				 case 0x00: PC_READ_Parameter();  break;               //¶ÁÅäÖÃ E00
-			case 0x10: //Ğ´ÅäÖÃ E10
+				 case 0x00: PC_READ_Parameter();  break;               //è¯»é…ç½® E00
+			case 0x10: //å†™é…ç½® E10
 			{
-				// ´«ÈË¼Ç£¬20180524£¬ĞÂÔögxwork2Ö±½ÓÉèÖÃÊ±ÖÓ£¬Ó¦¸ÃĞèÒªÌØÊâ´¦Àí£¿
-				// E10 0E1A[d8013] 0E24[d8018] 0010[·Ö] 0011[Ê±] 0018[ÈÕ] 0005[ÔÂ] 00 E207[Äê] 04[ĞÇÆÚ] 00
+				// ä¼ äººè®°ï¼Œ20180524ï¼Œæ–°å¢gxwork2ç›´æ¥è®¾ç½®æ—¶é’Ÿï¼Œåº”è¯¥éœ€è¦ç‰¹æ®Šå¤„ç†ï¼Ÿ
+				// E10 0E1A[d8013] 0E24[d8018] 0010[åˆ†] 0011[æ—¶] 0018[æ—¥] 0005[æœˆ] 00 E207[å¹´] 04[æ˜ŸæœŸ] 00
 				
 				PC_WRITE_Parameter(); 				
 			  break;               
 			}
-			case 0x01: // ¶Á³ÌĞò E01
+			case 0x01: // è¯»ç¨‹åº E01
 			{
 				PC_READ_PORG();       
 			  break; 
       }				
-			   case 0x11: PC_WRITE_PORG();      break;               //Ğ´³ÌĞò E11 
-			   case 0x77: all_flash_unlock();   break;               //Ê¹ÓÃEÖ¸Áî½øĞĞĞ´³ÌĞòĞ´ÇëÇó77
-			   case 0x87: all_flash_lock();     break;               //Ê¹ÓÃEÖ¸Áî½øĞĞĞ´³ÌĞò½áÊøÇëÇó87
-			   case 0x41: find_data_address();  break;               //²éÕÒENDÖ¸ÁîµØÖ·	
-				 case 0x61: all_flash_unlock();   break;               //PLC´æ´¢ÄÚ´æÇåÀí Ó¦ÎªÏÂ·¢ÁË¶à´Î ÎÒÔÚÕâFLASHÈ«²¿½âËø
-				 case 0x60: ErasurePLC(1);        break;               //PLC´æ´¢ÄÚ´æÇåÀí	
-				 case 0x63: ErasurePLC(2);        break;               //PLCÇåÀíÊı¾İÔª¼şÎ»	
-				 case 0x62: ErasurePLC(3);        break;               //PLCÇåÀíÎ»Ôª¼ş	
-			   default: tx_data[1]=0x15,tx_count=1; break;           //Óöµ½²»Ö§³ÖµÄÃüÁî
+			   case 0x11: PC_WRITE_PORG();      break;               //å†™ç¨‹åº E11 
+			   case 0x77: all_flash_unlock();   break;               //ä½¿ç”¨EæŒ‡ä»¤è¿›è¡Œå†™ç¨‹åºå†™è¯·æ±‚77
+			   case 0x87: all_flash_lock();     break;               //ä½¿ç”¨EæŒ‡ä»¤è¿›è¡Œå†™ç¨‹åºç»“æŸè¯·æ±‚87
+			   case 0x41: find_data_address();  break;               //æŸ¥æ‰¾ENDæŒ‡ä»¤åœ°å€	
+				 case 0x61: all_flash_unlock();   break;               //PLCå­˜å‚¨å†…å­˜æ¸…ç† åº”ä¸ºä¸‹å‘äº†å¤šæ¬¡ æˆ‘åœ¨è¿™FLASHå…¨éƒ¨è§£é”
+				 case 0x60: ErasurePLC(1);        break;               //PLCå­˜å‚¨å†…å­˜æ¸…ç†	
+				 case 0x63: ErasurePLC(2);        break;               //PLCæ¸…ç†æ•°æ®å…ƒä»¶ä½	
+				 case 0x62: ErasurePLC(3);        break;               //PLCæ¸…ç†ä½å…ƒä»¶	
+			   default: tx_data[1]=0x15,tx_count=1; break;           //é‡åˆ°ä¸æ”¯æŒçš„å‘½ä»¤
 			 } 
 		}
 }
 
-void READ_plc_programCodeBuf()                              //¶Á16Î»Êı¾İ°üÀ¨Ö»¶Á
+void READ_plc_programCodeBuf()                              //è¯»16ä½æ•°æ®åŒ…æ‹¬åªè¯»
 {
   u8 temp_sum; 
-  tx_data[1]=0x02;                               //±¨ÎÄ¿ªÊ¼
+  tx_data[1]=0x02;                               //æŠ¥æ–‡å¼€å§‹
   temp_sum=0;
-	tx_data[2]=Ascll[plc_programCodeBuf[0]/0x10];             //È¡×Ö½Ú¸ßÎ»
-  tx_data[3]=Ascll[plc_programCodeBuf[0]%0x10];             //È¡×Ö½ÚµÍÎ»
-	tx_data[4]=Ascll[plc_programCodeBuf[1]/0x10];             //È¡×Ö½Ú¸ßÎ»
-  tx_data[5]=Ascll[plc_programCodeBuf[1]%0x10];             //È¡×Ö½ÚµÍÎ»
+	tx_data[2]=Ascll[plc_programCodeBuf[0]/0x10];             //å–å­—èŠ‚é«˜ä½
+  tx_data[3]=Ascll[plc_programCodeBuf[0]%0x10];             //å–å­—èŠ‚ä½ä½
+	tx_data[4]=Ascll[plc_programCodeBuf[1]/0x10];             //å–å­—èŠ‚é«˜ä½
+  tx_data[5]=Ascll[plc_programCodeBuf[1]%0x10];             //å–å­—èŠ‚ä½ä½
 	temp_sum+=tx_data[2]+tx_data[3]+tx_data[4]+tx_data[5];
-  tx_data[6]=0x03;                               // ½áÊø
+  tx_data[6]=0x03;                               // ç»“æŸ
   temp_sum+=0x03;
   tx_data[7]=Ascll[temp_sum/0x10];
   tx_data[8]=Ascll[temp_sum%0x10]; 
   tx_count=8;
 }
 
-void PLC_1BIT_State()                                           //¶ÁÈ¡ PLC¹¤×÷×´Ì¬  Æô¶¯ 
+void PLC_1BIT_State()                                           //è¯»å– PLCå·¥ä½œçŠ¶æ€  å¯åŠ¨ 
 {
 	u8 temp_sum;
 	tx_data[1]=0x02;
 	temp_sum=0;
-	if(PLC_BIT_TEST(PLC_Com_BIT(tx_data[5]*0X100+tx_data[4])))    //¶ÁÈ¡Î»¼Ä´æÆ÷µØÖ·
+	if(PLC_BIT_TEST(PLC_Com_BIT(tx_data[5]*0X100+tx_data[4])))    //è¯»å–ä½å¯„å­˜å™¨åœ°å€
 	tx_data[2]=0x31;
 	else 
 	tx_data[2]=0x30;
@@ -877,27 +879,27 @@ void PLC_1BIT_State()                                           //¶ÁÈ¡ PLC¹¤×÷×´
 	tx_count=5;
 }	
 
-void PLC_Download(void)  //²é¿´¼Ä´æÆ÷ ×´Ì¬
+void PLC_Download(void)  //æŸ¥çœ‹å¯„å­˜å™¨ çŠ¶æ€
 {
 	 u16 temp;
-	 temp=tx_data[3];                              //¼ÆËãÊı¾İ²Ù×÷ÆğÊ¼µØÖ·
+	 temp=tx_data[3];                              //è®¡ç®—æ•°æ®æ“ä½œèµ·å§‹åœ°å€
 	 switch(temp) 
 	 { 
-		  case 0x11: READ_plc_programCodeBuf();          break;  //¶ÁÈİÁ¿	
-		  case 0x10: PLC_1BIT_State();        break;  //¶ÁÈ¡PLCÔËĞĞ×´Ì¬
-		  default: tx_data[1]=0x15,tx_count=1;break;  //Óöµ½²»Ö§³ÖµÄÃüÁî
+		  case 0x11: READ_plc_programCodeBuf();          break;  //è¯»å®¹é‡	
+		  case 0x10: PLC_1BIT_State();        break;  //è¯»å–PLCè¿è¡ŒçŠ¶æ€
+		  default: tx_data[1]=0x15,tx_count=1;break;  //é‡åˆ°ä¸æ”¯æŒçš„å‘½ä»¤
 	 } 
 }
 
-void PLC_Upload(void)           //²é¿´³ÌĞòÌİĞÎÍ¼½áÊøµØÖ·
+void PLC_Upload(void)           //æŸ¥çœ‹ç¨‹åºæ¢¯å½¢å›¾ç»“æŸåœ°å€
 {
 	u16 *PLC_Addr,temp;
 	u8 temp_sum,data_H,data_L;
 	temp=0X805A;                  //
   PLC_Addr=((u16*)(0x800605A));
   do{PLC_Addr++;temp+=2;}
-	while(!(*PLC_Addr==0x000f));  //Èç¹ûEND ¾Í0X000F	 
-	tx_data[1]=0x02;              //±¨ÎÄ¿ªÊ¼
+	while(!(*PLC_Addr==0x000f));  //å¦‚æœEND å°±0X000F	 
+	tx_data[1]=0x02;              //æŠ¥æ–‡å¼€å§‹
   temp_sum=0;
   tx_data[2]=0x31;
 	temp_sum+=tx_data[2];
@@ -918,20 +920,20 @@ void PLC_Upload(void)           //²é¿´³ÌĞòÌİĞÎÍ¼½áÊøµØÖ·
 	tx_count=9;
 }
 
-void PLC_E_Expand(void)                             //À©Õ¹¹¦ÄÜ "F" ÉÏ´«³ÌĞòºÍÏÂÔØ³ÌĞòµ÷ÓÃ
+void PLC_E_Expand(void)                             //æ‰©å±•åŠŸèƒ½ "F" ä¸Šä¼ ç¨‹åºå’Œä¸‹è½½ç¨‹åºè°ƒç”¨
 { 	
 	 u16 temp;
-	 temp=rx_data[4];                                 //¼ÆËãÊı¾İ²Ù×÷ÆğÊ¼µØÖ·
-	 setup_LH();			                                //µ÷ÓÃËã³öµØÖ·º¯Êı
+	 temp=rx_data[4];                                 //è®¡ç®—æ•°æ®æ“ä½œèµ·å§‹åœ°å€
+	 setup_LH();			                                //è°ƒç”¨ç®—å‡ºåœ°å€å‡½æ•°
 	 switch(temp) 
 	 { 
-		 case 0X35: PLC_Download();           break;    //ÏÂÔØ ³ÌĞòÊ±µ÷ÓÃ
-		 case 0X38: PLC_Upload();             break;    //²éÕÒENDÖ¸ÁîµØÖ·
-		 default: tx_data[1]=0x06,tx_count=1; break;    //Óöµ½²»Ö§³ÖµÄÃüÁî
+		 case 0X35: PLC_Download();           break;    //ä¸‹è½½ ç¨‹åºæ—¶è°ƒç”¨
+		 case 0X38: PLC_Upload();             break;    //æŸ¥æ‰¾ENDæŒ‡ä»¤åœ°å€
+		 default: tx_data[1]=0x06,tx_count=1; break;    //é‡åˆ°ä¸æ”¯æŒçš„å‘½ä»¤
 	 } 
 }
 
-void find_end(void)		   //²éÕÒ³ÌĞòÖĞÊÇ·ñ´æÔÚENDÖ¸Áî£¬
+void find_end(void)		   //æŸ¥æ‰¾ç¨‹åºä¸­æ˜¯å¦å­˜åœ¨ENDæŒ‡ä»¤ï¼Œ
 {
 	if(rx_count==13)
 			tx_data[1]=0x06,tx_count=1;  
@@ -942,109 +944,109 @@ void find_end(void)		   //²éÕÒ³ÌĞòÖĞÊÇ·ñ´æÔÚENDÖ¸Áî£¬
 void Process_switch(void)
 {            
 	   u8 temp;
-     switch_read_data();                                          //°ÑµÚÈıÎ»¿ªÊ¼µÄASCIIÂë×ª»»³ÉHEX	£¬µØÖ·ÎªÊı¾İ·¢ËÍÇø
+     switch_read_data();                                          //æŠŠç¬¬ä¸‰ä½å¼€å§‹çš„ASCIIç è½¬æ¢æˆHEX	ï¼Œåœ°å€ä¸ºæ•°æ®å‘é€åŒº
 		 temp=rx_data[3];
 		 switch(temp) 
 		 { 
-					case 0x30: data_size=tx_data[4],PC_READ_byte();  break; //´úÈëÇëÇó¾İÊı³¤¶ÈÎ»¡°tx_data[4]¡±    ¶ÁÊı¾İ
-			    case 0x31: data_size=tx_data[4];PC_WRITE_byte(); break; //´úÈëÇëÇó¾İÊı³¤¶ÈÎ»¡°tx_data[4]¡±    Ğ´Êı¾İ
-			    case 0x34: find_end();                           break; //²éÕÒÖ¸Áî£¬Èç²éÕÒµ½ÓĞÊı¾İÔò·µ»Ø6
-			    case 0x37: setup_HL(),PC_FORCE_ON();             break; //PLC	Æô¶¯ Ô¶³Ì ¡°0x37¡±
-			    case 0x38: setup_HL(),PC_FORCE_OFF();            break; //PLC Í£Ö¹ Ô¶³Ì ¡°0x38¡±
-			    case 0x42: all_flash_lock();                     break; //Ğ´²ÎÊı½áÊøÃüÁî
-			    case 0x46: PLC_E_Expand();                       break; //Í¨Ñ¶F¹¦ÄÜÖ¸Áî 
-			    case 0x45: data_size=tx_data[5],PC_OPTION_PROG();break; //Í¨Ñ¶E¹¦ÄÜÖ¸Áî 
+					case 0x30: data_size=tx_data[4],PC_READ_byte();  break; //ä»£å…¥è¯·æ±‚æ®æ•°é•¿åº¦ä½â€œtx_data[4]â€    è¯»æ•°æ®
+			    case 0x31: data_size=tx_data[4];PC_WRITE_byte(); break; //ä»£å…¥è¯·æ±‚æ®æ•°é•¿åº¦ä½â€œtx_data[4]â€    å†™æ•°æ®
+			    case 0x34: find_end();                           break; //æŸ¥æ‰¾æŒ‡ä»¤ï¼Œå¦‚æŸ¥æ‰¾åˆ°æœ‰æ•°æ®åˆ™è¿”å›6
+			    case 0x37: setup_HL(),PC_FORCE_ON();             break; //PLC	å¯åŠ¨ è¿œç¨‹ â€œ0x37â€
+			    case 0x38: setup_HL(),PC_FORCE_OFF();            break; //PLC åœæ­¢ è¿œç¨‹ â€œ0x38â€
+			    case 0x42: all_flash_lock();                     break; //å†™å‚æ•°ç»“æŸå‘½ä»¤
+			    case 0x46: PLC_E_Expand();                       break; //é€šè®¯FåŠŸèƒ½æŒ‡ä»¤ 
+			    case 0x45: data_size=tx_data[5],PC_OPTION_PROG();break; //é€šè®¯EåŠŸèƒ½æŒ‡ä»¤ 
 			    default:	                                       break;
 		}                                                                                                                        
 	   if((tx_count==0)&&(rx_count==0))	                            //return error code for 0x15
 	 tx_data[1]=0x15,tx_count=1;			 		
-	rx_count=0;Send_out=1;                                     //±¨¸æÉÏÎ»»ú	
+	rx_count=0;Send_out=1;                                     //æŠ¥å‘Šä¸Šä½æœº	
 }		
 
 void usart(u32 DEFAULT_BAUD)
 {
-	  USART_InitTypeDef USART_InitStructure;                          //´®¿ÚÅäÖÃ¼Ä´æÆ÷	
-	  USART_InitStructure.USART_BaudRate = DEFAULT_BAUD;              //ÉèÖÃ²¨ÌØÂÊ
-	  USART_InitStructure.USART_WordLength = USART_WordLength_8b;     //8Î»Êı¾İÎ»
-	  USART_InitStructure.USART_StopBits = USART_StopBits_1;          //Ò»Î»Í£Ö¹Î»
-	  USART_InitStructure.USART_Parity = USART_Parity_Even;           //Ğ£ÑéÎ» 
+	  USART_InitTypeDef USART_InitStructure;                          //ä¸²å£é…ç½®å¯„å­˜å™¨	
+	  USART_InitStructure.USART_BaudRate = DEFAULT_BAUD;              //è®¾ç½®æ³¢ç‰¹ç‡
+	  USART_InitStructure.USART_WordLength = USART_WordLength_8b;     //8ä½æ•°æ®ä½
+	  USART_InitStructure.USART_StopBits = USART_StopBits_1;          //ä¸€ä½åœæ­¢ä½
+	  USART_InitStructure.USART_Parity = USART_Parity_Even;           //æ ¡éªŒä½ 
 	  USART_InitStructure.USART_HardwareFlowControl = USART_HardwareFlowControl_None;
 	  USART_InitStructure.USART_Mode = USART_Mode_Tx | USART_Mode_Rx;
-    USART_Init(USART1,&USART_InitStructure);                        //³õÊ¼»¯´®¿Ú   
+    USART_Init(USART1,&USART_InitStructure);                        //åˆå§‹åŒ–ä¸²å£   
 }  
 
-//---------------------´®¿Ú¹¦ÄÜÅäÖÃ---------------------
+//---------------------ä¸²å£åŠŸèƒ½é…ç½®---------------------
 void USART1_Configuration(void) 
 {
-	DMA_InitTypeDef  DMA_InitStructure;                           //DMA³õÊ¼»¯½á¹¹Ìå
-	GPIO_InitTypeDef GPIO_InitStructure;                          //´®¿ÚÒı½ÅÅäÖÃ¼Ä´æÆ÷
-	RCC_APB2PeriphClockCmd(RCC_APB2Periph_USART1 , ENABLE);       //´ò¿ª´®¿Ú¶ÔÓ¦µÄÍâÉèÊ±ÖÓ  
-	RCC_AHBPeriphClockCmd(RCC_AHBPeriph_DMA1, ENABLE);            //Æô¶¯DMAÊ±ÖÓ
-	DMA_DeInit(DMA1_Channel4);                                    //DMA1Í¨µÀ4ÅäÖÃ
-	DMA_InitStructure.DMA_PeripheralBaseAddr = (u32)(&USART1->DR);//ÍâÉèµØÖ·
-	DMA_InitStructure.DMA_MemoryBaseAddr = (u32)tx_data+1;        //ÄÚ´æµØÖ·
-	DMA_InitStructure.DMA_DIR = DMA_DIR_PeripheralDST;            //dma´«Êä·½Ïòµ¥Ïò
-	DMA_InitStructure.DMA_BufferSize = PROGRAM_BUF_SIZE;                       //ÉèÖÃDMAÔÚ´«ÊäÊ±»º³åÇøµÄ³¤¶È
-	DMA_InitStructure.DMA_PeripheralInc = DMA_PeripheralInc_Disable;//ÉèÖÃDMAµÄÍâÉèµİÔöÄ£Ê½£¬Ò»¸öÍâÉè
-	DMA_InitStructure.DMA_MemoryInc = DMA_MemoryInc_Enable;       //ÉèÖÃDMAµÄÄÚ´æµİÔöÄ£Ê½
-	DMA_InitStructure.DMA_PeripheralDataSize = DMA_PeripheralDataSize_Byte;//ÍâÉèÊı¾İ×Ö³¤
-	DMA_InitStructure.DMA_MemoryDataSize = DMA_PeripheralDataSize_Byte;//ÄÚ´æÊı¾İ×Ö³¤
-	DMA_InitStructure.DMA_Mode = DMA_Mode_Normal;                 //ÉèÖÃDMAµÄ´«ÊäÄ£Ê½
-	DMA_InitStructure.DMA_Priority = DMA_Priority_High;           //ÉèÖÃDMAµÄÓÅÏÈ¼¶±ğ
-	DMA_InitStructure.DMA_M2M = DMA_M2M_Disable;                  //ÉèÖÃDMAµÄ2¸ömemoryÖĞµÄ±äÁ¿»¥Ïà·ÃÎÊ
+	DMA_InitTypeDef  DMA_InitStructure;                           //DMAåˆå§‹åŒ–ç»“æ„ä½“
+	GPIO_InitTypeDef GPIO_InitStructure;                          //ä¸²å£å¼•è„šé…ç½®å¯„å­˜å™¨
+	RCC_APB2PeriphClockCmd(RCC_APB2Periph_USART1 , ENABLE);       //æ‰“å¼€ä¸²å£å¯¹åº”çš„å¤–è®¾æ—¶é’Ÿ  
+	RCC_AHBPeriphClockCmd(RCC_AHBPeriph_DMA1, ENABLE);            //å¯åŠ¨DMAæ—¶é’Ÿ
+	DMA_DeInit(DMA1_Channel4);                                    //DMA1é€šé“4é…ç½®
+	DMA_InitStructure.DMA_PeripheralBaseAddr = (u32)(&USART1->DR);//å¤–è®¾åœ°å€
+	DMA_InitStructure.DMA_MemoryBaseAddr = (u32)tx_data+1;        //å†…å­˜åœ°å€
+	DMA_InitStructure.DMA_DIR = DMA_DIR_PeripheralDST;            //dmaä¼ è¾“æ–¹å‘å•å‘
+	DMA_InitStructure.DMA_BufferSize = PROGRAM_BUF_SIZE;                       //è®¾ç½®DMAåœ¨ä¼ è¾“æ—¶ç¼“å†²åŒºçš„é•¿åº¦
+	DMA_InitStructure.DMA_PeripheralInc = DMA_PeripheralInc_Disable;//è®¾ç½®DMAçš„å¤–è®¾é€’å¢æ¨¡å¼ï¼Œä¸€ä¸ªå¤–è®¾
+	DMA_InitStructure.DMA_MemoryInc = DMA_MemoryInc_Enable;       //è®¾ç½®DMAçš„å†…å­˜é€’å¢æ¨¡å¼
+	DMA_InitStructure.DMA_PeripheralDataSize = DMA_PeripheralDataSize_Byte;//å¤–è®¾æ•°æ®å­—é•¿
+	DMA_InitStructure.DMA_MemoryDataSize = DMA_PeripheralDataSize_Byte;//å†…å­˜æ•°æ®å­—é•¿
+	DMA_InitStructure.DMA_Mode = DMA_Mode_Normal;                 //è®¾ç½®DMAçš„ä¼ è¾“æ¨¡å¼
+	DMA_InitStructure.DMA_Priority = DMA_Priority_High;           //è®¾ç½®DMAçš„ä¼˜å…ˆçº§åˆ«
+	DMA_InitStructure.DMA_M2M = DMA_M2M_Disable;                  //è®¾ç½®DMAçš„2ä¸ªmemoryä¸­çš„å˜é‡äº’ç›¸è®¿é—®
 	DMA_Init(DMA1_Channel4,&DMA_InitStructure);
 	DMA_ITConfig(DMA1_Channel4,DMA_IT_TC,ENABLE);
-	usart(115200);                                //³õÊ¼»¯²ÎÊı 
-	//TXE·¢ËÍÖĞ¶Ï,TC´«ÊäÍê³ÉÖĞ¶Ï,RXNE½ÓÊÕÖĞ¶Ï,PEÆæÅ¼´íÎóÖĞ¶Ï,¿ÉÒÔÊÇ¶à¸ö   
+	usart(115200);                                //åˆå§‹åŒ–å‚æ•° 
+	//TXEå‘é€ä¸­æ–­,TCä¼ è¾“å®Œæˆä¸­æ–­,RXNEæ¥æ”¶ä¸­æ–­,PEå¥‡å¶é”™è¯¯ä¸­æ–­,å¯ä»¥æ˜¯å¤šä¸ª   
 	USART_ITConfig(USART1,USART_IT_RXNE,ENABLE);  
-	USART_DMACmd(USART1,USART_DMAReq_Tx,ENABLE);//²ÉÓÃDMA·½Ê½·¢ËÍ
-	USART_Cmd(USART1, ENABLE);                  //Æô¶¯´®¿Ú    
+	USART_DMACmd(USART1,USART_DMAReq_Tx,ENABLE);//é‡‡ç”¨DMAæ–¹å¼å‘é€
+	USART_Cmd(USART1, ENABLE);                  //å¯åŠ¨ä¸²å£    
 	
-	//*********************´®¿Ú1µÄ¹Ü½Å³õÊ¼»¯ ****************************************   
-	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_9;                       //¹Ü½Å9  
-	GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;               //Ñ¡ÔñGPIOÏìÓ¦ËÙ¶È  
-	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF_PP;                 //¸´ÓÃÍÆÍìÊä³ö  
-	GPIO_Init(GPIOA, &GPIO_InitStructure);                          //TX³õÊ¼»¯  
+	//*********************ä¸²å£1çš„ç®¡è„šåˆå§‹åŒ– ****************************************   
+	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_9;                       //ç®¡è„š9  
+	GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;               //é€‰æ‹©GPIOå“åº”é€Ÿåº¦  
+	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AF_PP;                 //å¤ç”¨æ¨æŒ½è¾“å‡º  
+	GPIO_Init(GPIOA, &GPIO_InitStructure);                          //TXåˆå§‹åŒ–  
 	
-	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_10;                      //¹Ü½Å10  
-	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_IN_FLOATING;           //¸¡¿ÕÊäÈë  
-	GPIO_Init(GPIOA, &GPIO_InitStructure);                          //RX³õÊ¼»¯                                                      
+	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_10;                      //ç®¡è„š10  
+	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_IN_FLOATING;           //æµ®ç©ºè¾“å…¥  
+	GPIO_Init(GPIOA, &GPIO_InitStructure);                          //RXåˆå§‹åŒ–                                                      
 }
 
-void DMA1_Channel4_IRQHandler(void)                 //´®¿Ú1DMA·½Ê½·¢ËÍÖĞ¶Ï
+void DMA1_Channel4_IRQHandler(void)                 //ä¸²å£1DMAæ–¹å¼å‘é€ä¸­æ–­
 {
-	DMA1->IFCR |= DMA1_FLAG_TC4;                      //Çå³ı±êÖ¾Î»
-	DMA1_Channel4->CCR &= 0xFFFE;                     //¹Ø±ÕDMA
-	Flag_Uart_Send = 1;                               //ÔÊĞíÔÙ´Î·¢ËÍ
+	DMA1->IFCR |= DMA1_FLAG_TC4;                      //æ¸…é™¤æ ‡å¿—ä½
+	DMA1_Channel4->CCR &= 0xFFFE;                     //å…³é—­DMA
+	Flag_Uart_Send = 1;                               //å…è®¸å†æ¬¡å‘é€
 }
 
-void  TX_Process(void) // ·¢ËÍ´®¿ÚÊı¾İ
+void  TX_Process(void) // å‘é€ä¸²å£æ•°æ®
 {  
 	if(Flag_Uart_Send)
 	{
 		Send_out=Flag_Uart_Send = 0;
-		DMA1_Channel4->CNDTR = tx_count;// ÉèÖÃ´«ÊäÊı¾İ³¤¶È
-		DMA1_Channel4->CCR |= 0x0001;   // ´ò¿ªDMA
+		DMA1_Channel4->CNDTR = tx_count;// è®¾ç½®ä¼ è¾“æ•°æ®é•¿åº¦
+		DMA1_Channel4->CCR |= 0x0001;   // æ‰“å¼€DMA
 	}
 }
 
 
-void RX_Process(void)                                //½ÓÊÕ´®¿ÚÊı¾İ
+void RX_Process(void)                                //æ¥æ”¶ä¸²å£æ•°æ®
 {   
 	static u8 sum,f=4;
 	rx_data[0]=0x7f&USART1->DR;
 
-	if(rx_data[0]==0X05)		                            //ÉÏÎ»»úÌá³öÍ¨Ñ¶ÇëÇó
+	if(rx_data[0]==0X05)		                            //ä¸Šä½æœºæå‡ºé€šè®¯è¯·æ±‚
 	{
 		rx_count=0;
 		
 		tx_data[1]=0x06;
 		tx_count=1;
-		TX_Process(); //±¨¸æÉÏÎ»»ú²¢ÇÒ·µ»Ø0X06Ó¦´ğ	
+		TX_Process(); //æŠ¥å‘Šä¸Šä½æœºå¹¶ä¸”è¿”å›0X06åº”ç­”	
 		
-		 gCommLedFlashFlg =2; // ÉÁË¸
+		 gCommLedFlashFlg =2; // é—ªçƒ
 	} 
-	else if(rx_data[0]==0X02)	                          //±¨ÎÄ¿ªÊ¼
+	else if(rx_data[0]==0X02)	                          //æŠ¥æ–‡å¼€å§‹
 	{
 		rx_count=0x01;
 	}
@@ -1053,48 +1055,48 @@ void RX_Process(void)                                //½ÓÊÕ´®¿ÚÊı¾İ
 		if(f==4)
 		{
 			usart(115200);
-			rx_count=0,tx_data[1]=0x06,tx_count=1,TX_Process();//±¨¸æÉÏÎ»»ú²¢ÇÒ·µ»Ø0X06Ó¦´ğ	 
+			rx_count=0,tx_data[1]=0x06,tx_count=1,TX_Process();//æŠ¥å‘Šä¸Šä½æœºå¹¶ä¸”è¿”å›0X06åº”ç­”	 
 			f=3;
 		}
 		else if(f==3)
 		{
 			usart(57600);
-			rx_count=0,tx_data[1]=0x06,tx_count=1,TX_Process();//±¨¸æÉÏÎ»»ú²¢ÇÒ·µ»Ø0X06Ó¦´ğ	 	 
+			rx_count=0,tx_data[1]=0x06,tx_count=1,TX_Process();//æŠ¥å‘Šä¸Šä½æœºå¹¶ä¸”è¿”å›0X06åº”ç­”	 	 
 			f=2;
 		}		
 		else if(f==2)
 		{
 			usart(38400);
-			rx_count=0,tx_data[1]=0x06,tx_count=1,TX_Process();//±¨¸æÉÏÎ»»ú²¢ÇÒ·µ»Ø0X06Ó¦´ğ	 	 
+			rx_count=0,tx_data[1]=0x06,tx_count=1,TX_Process();//æŠ¥å‘Šä¸Šä½æœºå¹¶ä¸”è¿”å›0X06åº”ç­”	 	 
 			f=1;
 		}
 		else if(f==1)
 		{
 			usart(19200);
-			rx_count=0,tx_data[1]=0x06,tx_count=1,TX_Process();//±¨¸æÉÏÎ»»ú²¢ÇÒ·µ»Ø0X06Ó¦´ğ	 	 
+			rx_count=0,tx_data[1]=0x06,tx_count=1,TX_Process();//æŠ¥å‘Šä¸Šä½æœºå¹¶ä¸”è¿”å›0X06åº”ç­”	 	 
 			f=0;
 		}	
 		else if(f==0)
 		{
 			usart(9600);
-			rx_count=0,tx_data[1]=0x06,tx_count=1,TX_Process();//±¨¸æÉÏÎ»»ú²¢ÇÒ·µ»Ø0X06Ó¦´ğ	 	 
+			rx_count=0,tx_data[1]=0x06,tx_count=1,TX_Process();//æŠ¥å‘Šä¸Šä½æœºå¹¶ä¸”è¿”å›0X06åº”ç­”	 	 
 			f=4;
 		}			
 		
 	}
-	if(rx_count>0)		                              //È·ÈÏ±¨ÎÄ¿ªÊ¼
+	if(rx_count>0)		                              //ç¡®è®¤æŠ¥æ–‡å¼€å§‹
 	{
 		rx_count++; 
 		rx_data[rx_count]=rx_data[0];
-		if(rx_count > PROGRAM_BUF_SIZE)	             //¶ÁÈ¡Êı¾İÎó²î´óÓÚ610
+		if(rx_count > PROGRAM_BUF_SIZE)	             //è¯»å–æ•°æ®è¯¯å·®å¤§äº610
 		{
 			tx_count=0;
 			rx_count=0;
 		}
-		if((rx_count>3)&&(rx_data[rx_count-2]==0x03))	 //Êı¾İÊÇ·ñ´«ËÍ½áÊø
+		if((rx_count>3)&&(rx_data[rx_count-2]==0x03))	 //æ•°æ®æ˜¯å¦ä¼ é€ç»“æŸ
 		{ 
 			sum = CheckSum(rx_data);            
-			if((rx_data[rx_count-1] == Ascll[sum/0x10])&&(rx_data[rx_count] == Ascll[sum%0x10]))// ¼ÆËãÊı¾İºÍ×´Ì¬ Êı¾İÊÇ·ñÕı³£
+			if((rx_data[rx_count-1] == Ascll[sum/0x10])&&(rx_data[rx_count] == Ascll[sum%0x10]))// è®¡ç®—æ•°æ®å’ŒçŠ¶æ€ æ•°æ®æ˜¯å¦æ­£å¸¸
 			{
 				Process_switch(); 
 			}
@@ -1102,33 +1104,33 @@ void RX_Process(void)                                //½ÓÊÕ´®¿ÚÊı¾İ
 			{
 				tx_data[1]=0x15;
 				tx_count=1;
-				TX_Process();     //±¨¸æÉÏÎ»»ú²¢ÇÒ»Ø´ğÊı¾İÒì³£·µÖµ0X15
+				TX_Process();     //æŠ¥å‘Šä¸Šä½æœºå¹¶ä¸”å›ç­”æ•°æ®å¼‚å¸¸è¿”å€¼0X15
 			}
 			
-			gCommLedFlashFlg =2;  // ÉÁË¸
+			gCommLedFlashFlg =2;  // é—ªçƒ
 		}
 	}	   
 }
 
-void USART1_IRQHandler(void)                         //ÖĞ¶Ïµ÷ÓÃ
+void USART1_IRQHandler(void)                         //ä¸­æ–­è°ƒç”¨
 { 
-	if(USART_GetITStatus(USART1,USART_IT_RXNE)==SET)  //½ÓÊÕÖĞ¶Ï
+	if(USART_GetITStatus(USART1,USART_IT_RXNE)==SET)  //æ¥æ”¶ä¸­æ–­
 	{
 		USART_ClearITPendingBit(USART1,USART_IT_RXNE);
 		RX_Process();
 	}
-	//Òç³ö-Èç¹û·¢ÉúÒç³öĞèÒªÏÈ¶ÁSR,ÔÙ¶ÁDR¼Ä´æÆ÷Ôò¿ÉÇå³ı²»¶ÏÈëÖĞ¶ÏµÄÎÊÌâ
+	//æº¢å‡º-å¦‚æœå‘ç”Ÿæº¢å‡ºéœ€è¦å…ˆè¯»SR,å†è¯»DRå¯„å­˜å™¨åˆ™å¯æ¸…é™¤ä¸æ–­å…¥ä¸­æ–­çš„é—®é¢˜
 	if(USART_GetFlagStatus(USART1,USART_FLAG_ORE)==SET)
 	{
-		USART_ClearFlag(USART1,USART_FLAG_ORE);         //¶ÁSRÆäÊµ¾ÍÊÇÇå³ı±êÖ¾
-		USART_ReceiveData(USART1);                      //¶ÁDR
+		USART_ClearFlag(USART1,USART_FLAG_ORE);         //è¯»SRå…¶å®å°±æ˜¯æ¸…é™¤æ ‡å¿—
+		USART_ReceiveData(USART1);                      //è¯»DR
 	}
 	if(USART_GetITStatus(USART1, USART_IT_TXE)==SET)
 	{
 		USART_ClearITPendingBit(USART1,USART_IT_TXE);
 		USART_ITConfig(USART1,USART_IT_TXE,DISABLE);
 	}
-	if(USART_GetITStatus(USART1, USART_IT_TC)==SET)  //·¢ËÍÖĞ¶Ï
+	if(USART_GetITStatus(USART1, USART_IT_TC)==SET)  //å‘é€ä¸­æ–­
 	{
 	  USART_ClearITPendingBit(USART1,USART_IT_TC);
 	}
